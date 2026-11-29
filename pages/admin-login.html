@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin sign in – UniFind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Mock administrator sign in for the UniFind dashboard.">
+<meta name="theme-color" content="#173B67">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head><body data-page="admin-login">
+<main class="auth-page">
+  <div class="auth-card card">
+    <div class="row"><div class="logo">A</div><div><h1 style="font-size:1.5rem">UniFind Admin</h1><p class="cap mu" style="margin:2px 0 0">Local demo dashboard · mock sign in</p></div></div>
+    <div class="sec"><h2>Sign in to dashboard</h2>
+      <div id="admLogoutMsg" class="arr" role="status"></div>
+      <form id="adminLoginForm" novalidate>
+        <div class="field"><label for="admEmail">Email address</label><input id="admEmail" class="field-input" type="email" autocomplete="username" placeholder="admin@unifind.edu.my"></div>
+        <div class="field"><label for="admPassword">Password</label><input id="admPassword" class="field-input" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+        <div id="admLoginError" class="form-error" role="alert"></div>
+        <button class="btn p" style="margin-top:16px" type="submit">Sign in</button>
+      </form>
+    </div>
+    <div class="demo-box"><b class="cap">Demo credentials</b><div class="cap mu">Email: admin@unifind.edu.my</div><div class="cap mu">Password: admin123</div><p class="cap mu" style="margin:8px 0 0">No real authentication or network request is used.</p></div>
+    <a class="back" href="../index.html"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg>Back to student view</a>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body></html>

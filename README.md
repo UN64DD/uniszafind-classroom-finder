@@ -10,7 +10,10 @@ A lightweight, mobile-first prototype for finding classrooms and buildings on ca
 - Step-by-step walking directions
 - Save rooms for quick access
 - Classroom booking with date, time slot, purpose, participant count and remarks
+- Live booking status on cards, search results and room details: Available (green), Booked (red), Partially Occupied (orange)
+- Per-room booking schedule/timeline with date selection, booking details and disabled occupied slots
 - Validated bookings with conflict detection and cancellation, stored entirely in the browser
+- Mock admin dashboard with classroom, booking and analytics management
 - Campus map with a tappable building list
 - Optional larger-text mode and automatic dark theme support
 - Responsive layout: bottom navigation on mobile, wider centred lists on tablet, and a persistent sidebar on desktop
@@ -27,6 +30,7 @@ A lightweight, mobile-first prototype for finding classrooms and buildings on ca
 ├── assets/
 │   ├── css/styles.css       # Shared styles
 │   ├── js/app.js            # Shared data, state, booking logic and page logic
+│   ├── js/admin.js          # Mock admin dashboard logic
 │   └── img/
 │       ├── favicon.svg      # Site icon
 │       ├── lecture.svg      # Lecture room placeholder
@@ -39,6 +43,8 @@ A lightweight, mobile-first prototype for finding classrooms and buildings on ca
 │   ├── details.html
 │   ├── booking.html         # Classroom booking form
 │   ├── bookings.html        # Confirmed bookings list
+│   ├── admin-login.html     # Mock administrator sign in
+│   ├── admin.html           # Admin dashboard (all views)
 │   ├── navigate.html
 │   ├── map.html
 │   ├── saved.html
@@ -60,7 +66,7 @@ Then visit <http://localhost:8000>.
 
 Pages are plain HTML documents linked with relative URLs. Search state, saved rooms, the current route step and display preferences are stored in `sessionStorage` (with a `window.name` fallback for browsers that block storage on `file://` URLs). All links are relative, so the site works from a domain root or a GitHub Pages project subpath.
 
-Classroom bookings use a separate key, `uniszafind-bookings`, in `localStorage` (falling back to `sessionStorage` when local storage is unavailable). No account, server or network request is involved — bookings exist only in the current browser and can be cancelled from **Bookings**. The dataset contains twelve illustrative classrooms with capacity, facilities, availability status and bookable time slots.
+Classroom records use `uniszafind-rooms`, bookings use `uniszafind-bookings`, and the mock admin session uses `uniszafind-admin`, all in `localStorage` (with a `sessionStorage` fallback). Initial rooms and bookings are seeded only when a key does not already exist, so later edits are never overwritten. No account, server or network request is involved — everything exists only in the current browser. The dataset contains twelve illustrative classrooms with capacity, facilities, availability status and bookable time slots.
 
 ## Classroom booking
 
@@ -75,7 +81,20 @@ Validation runs entirely in the browser and covers:
 - participant count between 1 and the room capacity
 - no overlapping confirmed booking for the same room, date and time
 
-Confirmed bookings appear on the **Bookings** page (also reachable from the main navigation and the Profile quick links), where they can be cancelled. Cancelling frees the slot immediately. Everything is stored locally under `uniszafind-bookings`; there is no login, backend or network request.
+Confirmed bookings appear on the **Bookings** page (also reachable from the main navigation and the Profile quick links), where they can be cancelled. Cancelling frees the slot immediately. Student bookings are approved automatically in this local demo; the admin dashboard uses seeded pending requests to demonstrate review.
+
+Room status is calculated from approved bookings for the selected date: **Available** when no slot is reserved, **Partially Occupied** when some slots are reserved and others remain free, and **Booked** when every published slot is occupied. Rooms without bookable slots are shown as **Not bookable**. The details page includes a date picker, a slot-by-slot timeline and full booking information (room, date, times, purpose and booked by).
+
+## Mock administrator dashboard
+
+Open **Admin Login** from the home screen header or the Profile quick links. This is a local mock sign-in only — no real authentication or backend.
+
+- Email: `admin@unifind.edu.my`
+- Password: `admin123`
+
+The dashboard has a sidebar with **Overview**, **Classroom Management**, **Booking Management**, **Analytics**, **Back to Student View** and **Logout**. Overview shows five dynamic summary cards. Classroom Management supports search, filters (building, capacity, status), add/edit/delete with confirmation, and manual availability changes. Booking Management supports search/filter by date, room and status, detail views, approve, reject and cancel actions, with overlap protection on approvals. Analytics uses CSS bars for bookings per day, most-booked rooms, utilization and status distribution — no chart dependency is added.
+
+All student and admin screens read the same localStorage records, so changes are reflected on both sides after navigation or refresh.
 
 ## Publishing with GitHub Pages
 

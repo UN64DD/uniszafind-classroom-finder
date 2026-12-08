@@ -13,7 +13,8 @@
   <p class="mu" style="margin:8px 0 16px">Tell facilities staff about a problem in a campus building. Your report is saved in this browser demo.</p>
   <div id="reportSuccess" class="arr" role="status" hidden></div>
   <form id="reportForm" novalidate>
-    <div class="field"><label for="rpCategory">Facility category</label><select id="rpCategory" required></select></div>
+    <div class="field"><label for="rpFacility">Facility type</label><select id="rpFacility" required></select></div>
+    <div class="field"><label for="rpCategory">Issue category</label><select id="rpCategory" required></select></div>
     <div class="field"><label for="rpBuilding">Building</label><select id="rpBuilding" required></select></div>
     <div class="field"><label for="rpRoom">Room</label><select id="rpRoom" required><option value="">Select building first</option></select><p class="hint">Rooms are filtered by the selected building.</p></div>
     <div class="field"><label for="rpLocation">Specific location (optional)</label><input id="rpLocation" type="text" maxlength="80" placeholder="e.g. front row, near the whiteboard"></div>

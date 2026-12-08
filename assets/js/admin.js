@@ -262,7 +262,7 @@ function reportRows(){
     if(rp.category!=='All'&&r.category!==rp.category)return false;
     if(rp.severity!=='All'&&r.severity!==rp.severity)return false;
     if(rp.status!=='All'&&r.status!==rp.status)return false;
-    if(q&&!((r.id||'')+' '+(r.title||'')+' '+(r.category||'')+' '+(r.reportedBy||'')+' '+((r.reporter&&r.reporter.name)||'')).toLowerCase().includes(q))return false;
+    if(q&&!((r.id||'')+' '+(r.title||'')+' '+(r.facility||'')+' '+(r.category||'')+' '+(r.reportedBy||'')+' '+((r.reporter&&r.reporter.name)||'')).toLowerCase().includes(q))return false;
     return true;
   });
   list.sort((a,b)=>{const da=a.createdAt||'',db=b.createdAt||'';return rp.sort==='old'?da.localeCompare(db):db.localeCompare(da)});
@@ -280,6 +280,7 @@ function renderReports(){
     const open=openReportId===r.id; const who=r.reporter||{name:r.reportedBy||'Student',studentId:''};
     const detail=open?`<tr class="detail-row"><td colspan="10"><div class="detail-grid">
       <div><span class="mu cap">Report ID</span><b>${esc(r.id)}</b></div>
+      <div><span class="mu cap">Facility</span><b>${esc(r.facility||'-')}</b></div>
       <div><span class="mu cap">Category</span><b>${esc(r.category)}</b></div>
       <div><span class="mu cap">Building</span><b>${esc(r.buildingName||r.building||'-')}</b></div>
       <div><span class="mu cap">Room</span><b>${esc(r.roomName||'-')} ${r.room?`(${esc(r.room)})`:''}</b></div>

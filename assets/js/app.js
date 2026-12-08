@@ -54,26 +54,26 @@ function seedBookings(){
 /* Seed facility reports; created once so the student and admin views share the same records. */
 function seedReports(){
   const rows=[
-    {id:'RPT-2026-001',cat:'Air Conditioning',code:'F-L2',title:'Air conditioning not cooling',desc:'The unit above the whiteboard runs but blows warm air. The room gets uncomfortable during afternoon labs.',sev:'High',status:'In Progress',age:3,loc:'Near the whiteboard',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Technician scheduled to inspect the compressor this Friday.',notes:'',timeline:[
+    {id:'RPT-2026-001',fac:'Computer and Networking Labs',cat:'Air Conditioning',code:'F-L2',title:'Air conditioning not cooling',desc:'The unit above the whiteboard runs but blows warm air. The room gets uncomfortable during afternoon labs.',sev:'High',status:'In Progress',age:3,loc:'Near the whiteboard',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Technician scheduled to inspect the compressor this Friday.',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Adam Mukhtar.',by:'Adam Mukhtar',ago:3},
       {status:'Under Review',note:'Facilities team acknowledged the report.',by:'Facilities Admin',ago:2},
       {status:'In Progress',note:'Technician scheduled to inspect the compressor this Friday.',by:'Facilities Admin',ago:1}
     ]},
-    {id:'RPT-2026-002',cat:'Projector/Display',code:'F203',title:'Projector flickers during lectures',desc:'The projector image flickers every few minutes and sometimes loses signal. It happened in two sessions this week.',sev:'Medium',status:'Submitted',age:2,loc:'Front lecturer desk',reporter:{name:'Nurul Aina',studentId:'071882'},remarks:'',notes:'',timeline:[
+    {id:'RPT-2026-002',fac:'Standard Lecture Rooms',cat:'Projector/Display',code:'F203',title:'Projector flickers during lectures',desc:'The projector image flickers every few minutes and sometimes loses signal. It happened in two sessions this week.',sev:'Medium',status:'Submitted',age:2,loc:'Front lecturer desk',reporter:{name:'Nurul Aina',studentId:'071882'},remarks:'',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Nurul Aina.',by:'Nurul Aina',ago:2}
     ]},
-    {id:'RPT-2026-003',cat:'Internet/Wi-Fi',code:'L-G',title:'Weak Wi-Fi in the library study area',desc:'The signal drops near the window seats on the ground floor. Loading lecture slides takes several attempts.',sev:'Medium',status:'Resolved',age:8,loc:'Window seats, ground floor',reporter:{name:'Aisyah Rahim',studentId:'070331'},remarks:'An additional access point was installed near the reading room.',notes:'Access point installed and signal confirmed stable.',timeline:[
+    {id:'RPT-2026-003',fac:'Computer and Networking Labs',cat:'Internet/Wi-Fi',code:'F-L1',title:'Weak Wi-Fi in the computer lab',desc:'The signal drops at the back row of workstations. Opening lecture slides takes several attempts.',sev:'Medium',status:'Resolved',age:8,loc:'Back row of workstations',reporter:{name:'Aisyah Rahim',studentId:'070331'},remarks:'An additional access point was installed near the lab entrance.',notes:'Access point installed and signal confirmed stable.',timeline:[
       {status:'Submitted',note:'Report submitted by Aisyah Rahim.',by:'Aisyah Rahim',ago:8},
       {status:'Under Review',note:'Network team assigned to investigate.',by:'Facilities Admin',ago:7},
       {status:'In Progress',note:'Site survey completed; access point ordered.',by:'Facilities Admin',ago:5},
-      {status:'Resolved',note:'An additional access point was installed near the reading room. Signal confirmed stable.',by:'Facilities Admin',ago:4}
+      {status:'Resolved',note:'An additional access point was installed near the lab entrance. Signal confirmed stable.',by:'Facilities Admin',ago:4}
     ]},
-    {id:'RPT-2026-004',cat:'Furniture',code:'B104',title:'Broken stool at the lab bench',desc:'One of the stools at the front bench has a cracked seat and wobbles when used.',sev:'Low',status:'Resolved',age:12,loc:'Front lab bench',reporter:{name:'Muhammad Irfan',studentId:'072009'},remarks:'Damaged stool replaced.',notes:'Replaced with a new stool.',timeline:[
+    {id:'RPT-2026-004',fac:'Information Technology Lab',cat:'Furniture',code:'B104',title:'Broken stool at the lab bench',desc:'One of the stools at the front bench has a cracked seat and wobbles when used.',sev:'Low',status:'Resolved',age:12,loc:'Front lab bench',reporter:{name:'Muhammad Irfan',studentId:'072009'},remarks:'Damaged stool replaced.',notes:'Replaced with a new stool.',timeline:[
       {status:'Submitted',note:'Report submitted by Muhammad Irfan.',by:'Muhammad Irfan',ago:12},
       {status:'In Progress',note:'Replacement requested from store.',by:'Facilities Admin',ago:10},
       {status:'Resolved',note:'The damaged stool was replaced by the facilities team.',by:'Facilities Admin',ago:9}
     ]},
-    {id:'RPT-2026-005',cat:'Lighting',code:'F-L1',title:'Two ceiling lights not working',desc:'Two fluorescent lights above the last row of workstations have been out since Monday, leaving that corner quite dark.',sev:'High',status:'Under Review',age:1,loc:'Last row of workstations',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Assigned to electrical maintenance.',notes:'',timeline:[
+    {id:'RPT-2026-005',fac:'Computer and Networking Labs',cat:'Lighting',code:'F-L1',title:'Two ceiling lights not working',desc:'Two fluorescent lights above the last row of workstations have been out since Monday, leaving that corner quite dark.',sev:'High',status:'Under Review',age:1,loc:'Last row of workstations',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Assigned to electrical maintenance.',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Adam Mukhtar.',by:'Adam Mukhtar',ago:1},
       {status:'Under Review',note:'Assigned to electrical maintenance.',by:'Facilities Admin',ago:0}
     ]}
@@ -83,7 +83,7 @@ function seedReports(){
     const created=dayOffset(-x.age)+'T10:00:00.000Z';
     const tl=(x.timeline||[]).map(t=>({status:t.status,note:t.note,by:t.by,at:dayOffset(-t.ago)+'T10:00:00.000Z'}));
     const updated=tl.length?tl[tl.length-1].at:created;
-    return {id:x.id,category:x.cat,building:room.b||'F',buildingName:B[room.b]?B[room.b].n:'Block F',roomId:room.id||'',room:room.r||x.code,roomName:room.n||'',specificLocation:x.loc||'',title:x.title,description:x.desc,severity:x.sev,image:null,status:x.status,adminRemarks:x.remarks||'',resolutionNotes:x.notes||'',reporter:x.reporter,reportedBy:x.reporter.name,createdAt:created,updatedAt:updated,timeline:tl};
+    return {id:x.id,facility:x.fac||'',category:x.cat,building:room.b||'F',buildingName:B[room.b]?B[room.b].n:'Block F',roomId:room.id||'',room:room.r||x.code,roomName:room.n||'',specificLocation:x.loc||'',title:x.title,description:x.desc,severity:x.sev,image:null,status:x.status,adminRemarks:x.remarks||'',resolutionNotes:x.notes||'',reporter:x.reporter,reportedBy:x.reporter.name,createdAt:created,updatedAt:updated,timeline:tl};
   });
 }
 function initData(){
@@ -375,7 +375,8 @@ function initBookings(){
 }
 
 /* --- facility reports --- */
-const REPORT_CATS=['Air Conditioning','Projector/Display','Lighting','Electrical Socket','Furniture','Whiteboard','Internet/Wi-Fi','Cleanliness','Toilet/Washroom','Other'];
+const FACILITIES=['Information Technology Lab','Database Lab','Multimedia Lab','iMac Lab','Virtual Reality Lab','Computer and Networking Labs','Standard Lecture Rooms','Academic and Administration Complex Lecture Rooms'];
+const REPORT_CATS=['Computer/Workstation','Projector/Display','Internet/Wi-Fi','Air Conditioning','Lighting','Electrical Socket','Furniture','Whiteboard','Cleanliness','Other'];
 const SEVERITIES=['Low','Medium','High','Critical'];
 const REPORT_STATUS=['Submitted','Under Review','In Progress','Resolved','Rejected'];
 const REPORTER={name:'Adam Mukhtar',studentId:'072456'};
@@ -383,11 +384,12 @@ function reportStamp(status,note,by){
   return {status:status,note:note||'',by:by||'System',at:new Date().toISOString()};
 }
 function normReport(r){
-  const o=Object.assign({id:'',category:'Other',building:'',buildingName:'',roomId:'',room:'',roomName:'',title:'',description:'',severity:'Low',image:null,status:'Submitted',adminRemarks:'',resolutionNotes:'',reportedBy:'Student',reporter:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),timeline:[]},r||{});
+  const o=Object.assign({id:'',facility:'',category:'Other',building:'',buildingName:'',roomId:'',room:'',roomName:'',title:'',description:'',severity:'Low',image:null,status:'Submitted',adminRemarks:'',resolutionNotes:'',reportedBy:'Student',reporter:null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),timeline:[]},r||{});
   if(!o.reporter){o.reporter=typeof o.reportedBy==='object'?o.reportedBy:{name:o.reportedBy||'Student',studentId:''};}
   if(!o.reporter.name)o.reporter.name='Student';
   if(!Array.isArray(o.timeline)||!o.timeline.length){o.timeline=[reportStamp(o.status||'Submitted','Report submitted.',o.reporter.name)]}
   if(o.adminResponse&&!o.adminRemarks){o.adminRemarks=o.adminResponse;} // compat with early draft records
+  if(!o.facility){try{const rm=(JSON.parse(lsGet(ROOMKEY))||[]).find(x=>x.id===o.roomId);if(rm)o.facility=rm.c==='Laboratory'?'Computer and Networking Labs':rm.c==='Lecture Room'?'Standard Lecture Rooms':rm.c==='Faculty Building'?'Academic and Administration Complex Lecture Rooms':''}catch(e){}} // derive for records saved before facility type existed
   return o;
 }
 function loadReports(){
@@ -448,6 +450,7 @@ function readReportImage(file){
 }
 function initReport(){
   const form=$('#reportForm');if(!form)return;
+  $('#rpFacility').innerHTML='<option value="">Select facility type</option>'+FACILITIES.map(f=>`<option>${esc(f)}</option>`).join('');
   $('#rpCategory').innerHTML='<option value="">Select category</option>'+REPORT_CATS.map(c=>`<option>${esc(c)}</option>`).join('');
   $('#rpBuilding').innerHTML='<option value="">Select building</option>'+Object.entries(B).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
   $('#rpSeverity').innerHTML='<option value="">Select severity</option>'+SEVERITIES.map(s=>`<option>${esc(s)}</option>`).join('');
@@ -460,31 +463,33 @@ function initReport(){
     const box=$('#reportError');
     const show=m=>{if(box){box.textContent=m;box.classList.add('on');box.scrollIntoView({block:'nearest'})}};
     const category=$('#rpCategory').value,building=$('#rpBuilding').value,roomId=$('#rpRoom').value;
+    const facility=$('#rpFacility').value;
     const title=$('#rpTitle').value.trim(),description=$('#rpDesc').value.trim(),severity=$('#rpSeverity').value;
     const specific=($('#rpLocation')?$('#rpLocation').value:'').trim();
     const room=R.find(r=>r.id===roomId);
-    if(!category)return show('Choose a facility category.');
+    if(!facility)return show('Choose the facility type.');
+    if(!category)return show('Choose an issue category.');
     if(!building||!room)return show('Choose the building and room where the issue is.');
     if(title.length<4)return show('Enter a short issue title (at least 4 characters).');
     if(description.length<10)return show('Describe the issue in at least 10 characters (what happened and where).');
     if(!severity)return show('Choose a severity level.');
     if(box){box.textContent='';box.classList.remove('on')}
     const list=loadReports(),now=new Date().toISOString();
-    const report={id:nextReportId(list),category:category,building:building,buildingName:B[building].n,roomId:room.id,room:room.r,roomName:room.n,specificLocation:specific,title:title,description:description,severity:severity,image:reportImageData,status:'Submitted',adminRemarks:'',resolutionNotes:'',reporter:Object.assign({},REPORTER),reportedBy:REPORTER.name,createdAt:now,updatedAt:now,timeline:[reportStamp('Submitted','Report submitted by '+REPORTER.name+'.',REPORTER.name)]};
+    const report={id:nextReportId(list),facility:facility,category:category,building:building,buildingName:B[building].n,roomId:room.id,room:room.r,roomName:room.n,specificLocation:specific,title:title,description:description,severity:severity,image:reportImageData,status:'Submitted',adminRemarks:'',resolutionNotes:'',reporter:Object.assign({},REPORTER),reportedBy:REPORTER.name,createdAt:now,updatedAt:now,timeline:[reportStamp('Submitted','Report submitted by '+REPORTER.name+'.',REPORTER.name)]};
     list.push(report);
     if(!saveReports(list))return show('Could not save this report (the photo may be too large for this browser). Try removing the photo.');
     const ok=$('#reportSuccess');
-    if(ok){ok.innerHTML=`<b>Report ${esc(report.id)} submitted.</b><div class="cap" style="margin-top:6px">${esc(report.category)} · ${esc(report.buildingName)} · ${esc(report.roomName)} (${esc(report.room)}) · ${esc(report.severity)} severity</div><div style="margin-top:10px"><a class="chip" href="${url('my-reports',{id:report.id})}">View this report</a> <a class="chip" href="${url('my-reports')}">My reports</a></div>`;ok.hidden=false;ok.scrollIntoView({block:'nearest'})}
+    if(ok){ok.innerHTML=`<b>Report ${esc(report.id)} submitted.</b><div class="cap" style="margin-top:6px">${esc(report.facility)} · ${esc(report.category)} · ${esc(report.buildingName)} · ${esc(report.roomName)} (${esc(report.room)}) · ${esc(report.severity)} severity</div><div style="margin-top:10px"><a class="chip" href="${url('my-reports',{id:report.id})}">View this report</a> <a class="chip" href="${url('my-reports')}">My reports</a></div>`;ok.hidden=false;ok.scrollIntoView({block:'nearest'})}
     form.reset();reportImageData=null;
     const prev=$('#rpPreview');if(prev){prev.classList.remove('on');prev.removeAttribute('src')}
     const clear=$('#rpClearImage');if(clear)clear.hidden=true;
-    $('#rpCategory').value='';$('#rpBuilding').value='';$('#rpSeverity').value='';
+    $('#rpFacility').value='';$('#rpCategory').value='';$('#rpBuilding').value='';$('#rpSeverity').value='';
     fillReportRooms();
     toast('Report '+report.id+' submitted');
   });
 }
 function reportCard(r){
-  return `<a class="card res" href="${url('my-reports',{id:r.id})}"><div class="ib">${ic('n')}</div><div style="flex:1;min-width:0"><b>${esc(r.title)}</b><div class="cap mu">${esc(r.id)} · ${esc(r.category)} · ${esc(r.buildingName||'')} · ${esc(r.roomName||r.room||'')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${severityPill(r.severity)}${reportStatusPill(r.status)}<span class="pill">${esc(fmtDate(r.createdAt))}</span></div></div>${ic('r')}</a>`;
+  return `<a class="card res" href="${url('my-reports',{id:r.id})}"><div class="ib">${ic('n')}</div><div style="flex:1;min-width:0"><b>${esc(r.title)}</b><div class="cap mu">${esc(r.id)} · ${esc(r.facility||r.category)} · ${esc(r.roomName||r.room||'')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${severityPill(r.severity)}${reportStatusPill(r.status)}<span class="pill">${esc(fmtDate(r.createdAt))}</span></div></div>${ic('r')}</a>`;
 }
 function initMyReports(){
   const box=$('#myReports');if(!box)return;
@@ -497,6 +502,7 @@ function initMyReports(){
       <h2 style="margin-top:8px">${esc(r.title)}</h2>
       <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${severityPill(r.severity)}${reportStatusPill(r.status)}<span class="pill">${esc(r.id)}</span></div>
       <div class="card" style="padding:16px;margin-top:16px">
+        <div class="kv"><span class="mu">Facility</span><b>${esc(r.facility||'-')}</b></div>
         <div class="kv"><span class="mu">Category</span><b>${esc(r.category)}</b></div>
         <div class="kv"><span class="mu">Building</span><b>${esc(r.buildingName||'-')}</b></div>
         <div class="kv"><span class="mu">Room</span><b>${esc(r.roomName||'-')} ${r.room?`(${esc(r.room)})`:''}</b></div>

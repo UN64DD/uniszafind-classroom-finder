@@ -10,25 +10,13 @@
 </head><body data-page="report">
 <main class="app" id="app">
   <div class="row sp"><h1>Report facilities</h1><a class="chip" href="my-reports.html">My reports</a></div>
-  <p class="mu" style="margin:8px 0 16px">Tell facilities staff about a problem in a campus building. Your report is saved in this browser demo.</p>
+  <p class="mu" style="margin:8px 0 16px">Tell facilities staff about a problem in an FIK Building room. Your report is saved in this browser demo.</p>
   <div id="reportSuccess" class="arr" role="status" hidden></div>
   <form id="reportForm" novalidate>
-    <div class="field"><label for="rpFacility">Facility type</label><select id="rpFacility" required></select></div>
+    <div class="field"><label for="rpBuilding">Building</label><input id="rpBuilding" type="text" value="FIK Building, UniSZA Besut Campus" readonly aria-readonly="true"></div>
+    <div class="field"><label for="rpRoom">Facility</label><select id="rpRoom" required></select></div>
     <div class="field"><label for="rpCategory">Issue category</label><select id="rpCategory" required></select></div>
-    <div class="field"><label for="rpBuilding">Building</label><select id="rpBuilding" required></select></div>
-    <div class="field"><label for="rpRoom">Room</label><select id="rpRoom" required><option value="">Select building first</option></select><p class="hint">Rooms are filtered by the selected building.</p></div>
-    <div class="field"><label for="rpLocation">Specific location (optional)</label><input id="rpLocation" type="text" maxlength="80" placeholder="e.g. front row, near the whiteboard"></div>
-    <div class="field"><label for="rpTitle">Issue title</label><input id="rpTitle" type="text" maxlength="80" placeholder="e.g. Projector not switching on" required></div>
-    <div class="field"><label for="rpDesc">Description</label><textarea id="rpDesc" rows="4" maxlength="600" placeholder="Describe what is wrong, when it happens, and where to look." required></textarea></div>
-    <div class="field"><label for="rpSeverity">Severity</label><select id="rpSeverity" required></select></div>
-    <div class="field">
-      <label for="rpImage">Photo (optional)</label>
-      <input id="rpImage" type="file" accept="image/*">
-      <p class="hint">JPG/PNG, under 800 KB. A preview is shown before submission.</p>
-      <img id="rpPreview" class="img-prev rp-thumb" alt="Selected photo preview" style="margin-top:10px">
-      <button type="button" class="mini" id="rpClearImage" hidden style="margin-top:10px">Remove photo</button>
-      <div id="reportImageError" class="form-error" role="alert"></div>
-    </div>
+    <div class="field"><label for="rpDesc">Issue description</label><textarea id="rpDesc" rows="5" maxlength="600" placeholder="Describe what is wrong, when it happens, and where to look." required></textarea></div>
     <div class="card" style="padding:14px;margin:16px 0;background:var(--info);border-color:transparent">
       <div class="cap mu">Reporter (from profile)</div>
       <b>Adam Mukhtar</b> <span class="cap mu">· Student ID 072456</span>

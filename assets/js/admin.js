@@ -15,7 +15,7 @@ function view(){return param('view')||'overview'}
 function adminURL(v){return 'admin.html?view='+v}
 function showError(id,msg){const el=$(id);if(!el)return;el.textContent=msg;el.classList.add('on')}
 function clearError(id){const el=$(id);if(el){el.textContent='';el.classList.remove('on')}}
-function imgFor(c){return c==='Laboratory'?'lab.svg':c==='Faculty Building'?'office.svg':c==='Facility'?'facility.svg':'lecture.svg'}
+function imgFor(c){return c==='Laboratories'?'lab.svg':c==='Classrooms and Lecture Spaces'?'lecture.svg':'facility.svg'}
 function minutes(s,e){const a=s.split(':'),b=e.split(':');return(Number(b[0])*60+Number(b[1]))-(Number(a[0])*60+Number(a[1]))}
 function statusPill(s){
   const k=s==='pending'?'partial':isConfirmed(s)?'free':'unavailable';
@@ -133,10 +133,10 @@ function openRoomEditor(id){
       <div class="form-grid">
         <div class="field"><label for="arName">Room name</label><input id="arName" class="field-input" value="${esc(r?r.n:'')}" required></div>
         <div class="field"><label for="arCode">Room number / code</label><input id="arCode" class="field-input" value="${esc(r?r.r:'')}" required></div>
-        <div class="field"><label for="arBuilding">Building</label><select id="arBuilding" class="field-input">${opts(Object.keys(B),r?r.b:'A',Object.fromEntries(Object.entries(B).map(([k,v])=>[k,v.n])))}</select></div>
+        <div class="field"><label for="arBuilding">Building</label><select id="arBuilding" class="field-input">${opts(Object.keys(B),r?r.b:'F',Object.fromEntries(Object.entries(B).map(([k,v])=>[k,v.n])))}</select></div>
         <div class="field"><label for="arFloor">Floor</label><select id="arFloor" class="field-input">${opts(['Ground floor','Level 1','Level 2','Level 3'],r?r.f:'Ground floor')}</select></div>
         <div class="field"><label for="arCap">Capacity</label><input id="arCap" class="field-input" type="number" min="1" value="${r?r.cap:30}" required></div>
-        <div class="field"><label for="arCat">Room type</label><select id="arCat" class="field-input">${opts(CATS.slice(1),r?r.c:'Lecture Room')}</select></div>
+        <div class="field"><label for="arCat">Room type</label><select id="arCat" class="field-input">${opts(CATS.slice(1),r?r.c:'Classrooms and Lecture Spaces')}</select></div>
         <div class="field" style="grid-column:1/-1"><label for="arFac">Facilities (comma separated)</label><input id="arFac" class="field-input" value="${esc(r?(r.fac||[]).join(', '):'Projector, Wi-Fi')}"></div>
         <div class="field" style="grid-column:1/-1"><label for="arDesc">Description</label><textarea id="arDesc" class="field-input" rows="2">${esc(r?r.desc:'')}</textarea></div>
         <div class="field"><label for="arSlots">Published slots</label><select id="arSlots" class="field-input"><option value="day" ${r&&r.slots&&r.slots.length===ALL.length?'':'selected'}>Daytime (08:00 – 18:00)</option><option value="all" ${r&&r.slots&&r.slots.length===ALL.length?'selected':''}>All day (08:00 – 22:00)</option></select></div>
@@ -220,7 +220,7 @@ function renderBookingTable(){
     if(s==='pending')acts.push(`<button class="mini ok" data-a="adm-bk-approve" data-id="${esc(b.id)}">Approve</button><button class="mini danger" data-a="adm-bk-reject" data-id="${esc(b.id)}">Reject</button>`);
     if(s==='approved')acts.push(`<button class="mini danger" data-a="adm-bk-cancel" data-id="${esc(b.id)}">Cancel</button>`);
     const detail=openBookingId===b.id?`<tr class="detail-row"><td colspan="7"><div class="detail-grid">
-      <div><span class="mu cap">Room</span><b>${esc(b.roomName||'Classroom')} · ${esc(b.room||'')}</b></div>
+      <div><span class="mu cap">Room</span><b>${esc(b.roomName||'Classroom')}${b.room&&b.room!==b.roomName?` · ${esc(b.room)}`:''}</b></div>
       <div><span class="mu cap">Building</span><b>${esc(b.building||'')}</b></div>
       <div><span class="mu cap">Date</span><b>${esc(b.date)}</b></div>
       <div><span class="mu cap">Time</span><b>${esc(b.start)} – ${esc(b.end)}</b></div>
@@ -230,7 +230,7 @@ function renderBookingTable(){
       <div><span class="mu cap">Created</span><b>${esc((b.createdAt||'').slice(0,10)||'—')}</b></div>
       ${b.remarks?`<div style="grid-column:1/-1"><span class="mu cap">Remarks</span><b>${esc(b.remarks)}</b></div>`:''}
     </div></td></tr>`:'';
-    return `<tr><td><b>${esc(b.roomName||'Classroom')}</b><div class="cap mu">${esc(b.room||'')}</div></td><td>${esc(b.date)}</td><td>${esc(b.start)} – ${esc(b.end)}</td><td>${esc(b.purpose)}</td><td>${esc(b.bookedBy||'—')}</td><td>${statusPill(b.status)}</td><td><div class="row-act">${acts.join('')}</div></td></tr>${detail}`;
+    return `<tr><td><b>${esc(b.roomName||'Classroom')}</b>${b.room&&b.room!==b.roomName?`<div class="cap mu">${esc(b.room)}</div>`:''}</td><td>${esc(b.date)}</td><td>${esc(b.start)} – ${esc(b.end)}</td><td>${esc(b.purpose)}</td><td>${esc(b.bookedBy||'—')}</td><td>${statusPill(b.status)}</td><td><div class="row-act">${acts.join('')}</div></td></tr>${detail}`;
   }).join('')}</tbody></table></div><p class="cap mu" style="margin-top:10px">Showing ${list.length} booking record${list.length===1?'':'s'}.</p>`;
 }
 function changeBookingStatus(id,status){
@@ -280,10 +280,10 @@ function renderReports(){
     const open=openReportId===r.id; const who=r.reporter||{name:r.reportedBy||'Student',studentId:''};
     const detail=open?`<tr class="detail-row"><td colspan="10"><div class="detail-grid">
       <div><span class="mu cap">Report ID</span><b>${esc(r.id)}</b></div>
-      <div><span class="mu cap">Facility</span><b>${esc(r.facility||'-')}</b></div>
+      <div><span class="mu cap">Facility type</span><b>${esc(r.facility||'-')}</b></div>
       <div><span class="mu cap">Category</span><b>${esc(r.category)}</b></div>
       <div><span class="mu cap">Building</span><b>${esc(r.buildingName||r.building||'-')}</b></div>
-      <div><span class="mu cap">Room</span><b>${esc(r.roomName||'-')} ${r.room?`(${esc(r.room)})`:''}</b></div>
+      <div><span class="mu cap">Room</span><b>${esc(r.roomName||'-')} ${r.room&&r.room!==r.roomName?`(${esc(r.room)})`:''}</b></div>
       <div><span class="mu cap">Specific location</span><b>${esc(r.specificLocation||'-')}</b></div>
       <div><span class="mu cap">Reporter</span><b>${esc(who.name||'Student')}${who.studentId?` (${esc(who.studentId)})`:''}</b></div>
       <div><span class="mu cap">Submitted</span><b>${esc(fmtDateTime(r.createdAt))}</b></div>

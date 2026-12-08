@@ -1,22 +1,22 @@
 /* UniszaFind – shared data, state and behaviour for all pages */
-const B={A:{n:'Block A',x:30,y:30,w:80,h:60},B:{n:'Block B',x:130,y:30,w:70,h:60},F:{n:'Block F',x:230,y:30,w:80,h:80},L:{n:'Library',x:30,y:150,w:90,h:60},C:{n:'Cafeteria',x:240,y:170,w:70,h:50}};
+const B={F:{n:'FIK Building, UniSZA Besut Campus',short:'FIK Building',x:110,y:30,w:120,h:80}};
 const T={am:[{s:'08:00',e:'10:00'},{s:'10:00',e:'12:00'}],pm:[{s:'14:00',e:'16:00'},{s:'16:00',e:'18:00'}],eve:[{s:'18:00',e:'20:00'},{s:'20:00',e:'22:00'}]};
 const DAY=[...T.am,...T.pm],ALL=[...DAY,...T.eve];
 
-/* The initial twelve classrooms. Seeded into localStorage only on first launch. */
+/* FIK Building facilities. Seeded into localStorage only on first launch. */
 const SEED_ROOMS=[
-{id:'a',n:'Lecture Hall A',r:'LH-A',b:'A',f:'Ground floor',floor:0,c:'Lecture Room',m:2,img:'lecture.svg',cap:180,available:true,slots:ALL,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi','Wheelchair Access'],desc:'Main tiered lecture theatre used for large faculty classes and guest talks.'},
-{id:'b',n:'Block F, Room 203',r:'F203',b:'F',f:'Level 2',floor:2,c:'Lecture Room',m:4,img:'lecture.svg',cap:60,available:true,slots:DAY,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Medium lecture room on the second floor of Block F, facing the main stairwell.'},
-{id:'c',n:'Computer Laboratory 2',r:'F-L2',b:'F',f:'Level 1',floor:1,c:'Laboratory',m:4,img:'lab.svg',cap:40,available:true,slots:DAY,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Computer lab with 40 workstations for practical coursework and assessments.'},
-{id:'d',n:'Physics Laboratory 1',r:'B104',b:'B',f:'Level 1',floor:1,c:'Laboratory',m:3,img:'lab.svg',cap:32,available:true,slots:DAY,fac:['Lab Benches','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Equipment-based physics lab with safety shower and demonstration bench.'},
-{id:'e',n:'Faculty of Informatics Office',r:'F-001',b:'F',f:'Ground floor',floor:0,c:'Faculty Building',m:4,img:'office.svg',cap:12,available:false,slots:[],fac:['Air Conditioning','Wi-Fi','Reception'],desc:'Administrative office for faculty staff; not available for class booking.'},
-{id:'f',n:'Main Library',r:'L-G',b:'L',f:'Ground floor',floor:0,c:'Facility',m:5,img:'facility.svg',cap:120,available:true,slots:ALL,fac:['Wi-Fi','Air Conditioning','Printing','Study Spaces'],desc:'Quiet study hall on the library ground floor with printed reference materials.'},
-{id:'g',n:'Student Cafeteria',r:'C-01',b:'C',f:'Ground floor',floor:0,c:'Facility',m:3,img:'facility.svg',cap:200,available:false,slots:[],fac:['Wi-Fi','Seating'],desc:'Student dining area; used for events only by prior arrangement with management.'},
-{id:'h',n:'Lecture Hall B',r:'LH-B',b:'A',f:'Level 1',floor:1,c:'Lecture Room',m:3,img:'lecture.svg',cap:120,available:true,slots:DAY,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Second lecture theatre in Block A with front-row accessible seating.'},
-{id:'i',n:'Computer Laboratory 1',r:'F-L1',b:'F',f:'Ground floor',floor:0,c:'Laboratory',m:4,img:'lab.svg',cap:35,available:true,slots:ALL,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Ground-floor computer lab with 35 PCs and a instructor demonstration screen.'},
-{id:'j',n:'Chemistry Laboratory',r:'B204',b:'B',f:'Level 2',floor:2,c:'Laboratory',m:3,img:'lab.svg',cap:28,available:true,slots:DAY,fac:['Lab Benches','Safety Shower','Air Conditioning','Wi-Fi'],desc:'Fume-cupboard chemistry lab reserved for supervised practical sessions.'},
-{id:'k',n:'Tutorial Room 3',r:'A-T3',b:'A',f:'Ground floor',floor:0,c:'Lecture Room',m:2,img:'lecture.svg',cap:45,available:true,slots:ALL,fac:['Whiteboard','Projector','Air Conditioning','Wi-Fi'],desc:'Small tutorial room near the Block A entrance for seminars and group work.'},
-{id:'l',n:'Multipurpose Hall',r:'L-1',b:'L',f:'Level 1',floor:1,c:'Facility',m:5,img:'facility.svg',cap:150,available:true,slots:ALL,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Flexible hall above the library used for workshops, briefings and exams.'}];
+{id:'a',n:'D5-0-10 — Classroom',r:'D5-0-10',b:'F',f:'',floor:0,c:'Classrooms and Lecture Spaces',m:2,img:'lecture.svg',cap:60,available:true,slots:ALL,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Classroom in the FIK Building used for lectures and tutorials.'},
+{id:'b',n:'Bilik Kuliah',r:'',b:'F',f:'',floor:0,c:'Classrooms and Lecture Spaces',m:3,img:'lecture.svg',cap:60,available:true,slots:DAY,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Lecture room in the FIK Building for scheduled classes.'},
+{id:'c',n:'Bilik Seminar',r:'',b:'F',f:'',floor:0,c:'Classrooms and Lecture Spaces',m:3,img:'lecture.svg',cap:45,available:true,slots:DAY,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Seminar room in the FIK Building for talks and group sessions.'},
+{id:'d',n:'Dewan Auditorium FIK',r:'',b:'F',f:'',floor:0,c:'Classrooms and Lecture Spaces',m:4,img:'lecture.svg',cap:180,available:true,slots:DAY,fac:['Projector','Whiteboard','Air Conditioning','Wi-Fi'],desc:'Auditorium in the FIK Building for lectures and faculty events.'},
+{id:'e',n:'Makmal Teknologi Maklumat',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:3,img:'lab.svg',cap:40,available:true,slots:DAY,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Computer laboratory in the FIK Building for practical classes.'},
+{id:'f',n:'Makmal Multimedia 1',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:4,img:'lab.svg',cap:40,available:true,slots:ALL,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Multimedia laboratory in the FIK Building for coursework and workshops.'},
+{id:'g',n:'Makmal Multimedia 2',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:4,img:'lab.svg',cap:40,available:true,slots:ALL,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Multimedia laboratory in the FIK Building for coursework and workshops.'},
+{id:'h',n:'Makmal iMac',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:3,img:'lab.svg',cap:35,available:true,slots:DAY,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Mac workstation laboratory in the FIK Building.'},
+{id:'i',n:'Makmal Realiti Maya (VR)',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:4,img:'lab.svg',cap:28,available:true,slots:DAY,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Virtual reality laboratory in the FIK Building.'},
+{id:'j',n:'Makmal Pangkalan Data',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:3,img:'lab.svg',cap:32,available:true,slots:DAY,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Database laboratory in the FIK Building for practical sessions.'},
+{id:'k',n:'MakersLab',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:2,img:'lab.svg',cap:45,available:true,slots:ALL,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Makerspace laboratory in the FIK Building for project work.'},
+{id:'l',n:'Makmal Satelit',r:'',b:'F',f:'',floor:0,c:'Laboratories',m:5,img:'lab.svg',cap:28,available:true,slots:ALL,fac:['Computers','Projector','Air Conditioning','Wi-Fi'],desc:'Satellite laboratory in the FIK Building for practical classes.'}];
 
 /* --- local storage (browser only; sessionStorage fallback for file:// browsers) --- */
 function lsGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}try{return sessionStorage.getItem(k)}catch(e){return null}}
@@ -27,67 +27,71 @@ const ROOMKEY='uniszafind-rooms',BKKEY='uniszafind-bookings',ADMINKEY='uniszafin
 function dayOffset(n){const d=new Date();d.setDate(d.getDate()+n);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function seedBookings(){
   const raw=[
-    ['a',0,'08:00','10:00','Lecture: Database Systems',150,'Dr. Aminah Yusof','approved'],
-    ['a',0,'14:00','16:00','Tutorial Week 3',45,'Puan Salmah Ibrahim','approved'],
+    ['a',0,'08:00','10:00','Lecture: Database Systems',55,'Dr. Aminah Yusof','approved'],
+    ['a',0,'14:00','16:00','Tutorial Week 3',40,'Puan Salmah Ibrahim','approved'],
     ['b',0,'10:00','12:00','Academic Writing Seminar',38,'Dr. Hafiz Rahman','approved'],
-    ['c',0,'10:00','12:00','Laboratory: Data Structures',32,'Dr. Faridah Omar','approved'],
-    ['d',0,'08:00','10:00','Physics Lab Induction',30,'Puan Zainab Ali','approved'],
-    ['d',0,'10:00','12:00','Physics Lab Orientation',28,'Puan Zainab Ali','approved'],
-    ['d',0,'14:00','16:00','Physics Practical 2',26,'Puan Zainab Ali','approved'],
-    ['d',0,'16:00','18:00','Advanced Lab Session',24,'Dr. Karim Bakri','approved'],
-    ['f',0,'16:00','18:00','Study Group: Final Revision',18,'Nurul Aina','approved'],
-    ['h',0,'08:00','10:00','Lecture: Calculus II',95,'Dr. Karim Bakri','approved'],
-    ['i',0,'08:00','10:00','Programming Class',30,'Dr. Suzana Yahya','approved'],
-    ['i',0,'14:00','16:00','Practical Session',28,'Dr. Suzana Yahya','approved'],
+    ['c',0,'10:00','12:00','Seminar: Data Structures',32,'Dr. Faridah Omar','approved'],
+    ['d',0,'08:00','10:00','Faculty Talk: AI in Education',150,'Dr. Aminah Yusof','approved'],
+    ['d',0,'10:00','12:00','Orientation Briefing',120,'Puan Salmah Ibrahim','approved'],
+    ['d',0,'14:00','16:00','Public Lecture',140,'Dr. Hafiz Rahman','approved'],
+    ['d',0,'16:00','18:00','Faculty Address',160,'Dean Office','approved'],
+    ['f',0,'16:00','18:00','Multimedia Workshop',30,'Nurul Aina','approved'],
+    ['h',0,'08:00','10:00','Design Practical',30,'Dr. Karim Bakri','approved'],
+    ['i',0,'08:00','10:00','VR Practical',24,'Dr. Suzana Yahya','approved'],
+    ['i',0,'14:00','16:00','Immersive Session',22,'Dr. Suzana Yahya','approved'],
     ['k',1,'10:00','12:00','Group Presentation',24,'Puan Salmah Ibrahim','approved'],
-    ['l',1,'08:00','10:00','Faculty Briefing',110,'Dean Office','approved'],
-    ['j',2,'10:00','12:00','Chemistry Practical 4',22,'Dr. Lim Wei Jian','approved'],
-    ['h',0,'16:00','18:00','Student club briefing',40,'Muhammad Irfan','pending'],
-    ['c',1,'14:00','16:00','Maker workshop',25,'Aisyah Rahim','pending'],
+    ['l',1,'08:00','10:00','Satellite Practical',24,'Dean Office','approved'],
+    ['j',2,'10:00','12:00','Database Practical 4',22,'Dr. Lim Wei Jian','approved'],
+    ['h',0,'16:00','18:00','Student club briefing',30,'Muhammad Irfan','pending'],
+    ['c',1,'14:00','16:00','Project Briefing',25,'Aisyah Rahim','pending'],
     ['f',2,'10:00','12:00','Study group session',12,'Adam Mukhtar','pending']
   ];
   return raw.map((x,i)=>{
     const r=SEED_ROOMS.find(y=>y.id===x[0])||{};
-    return{id:'seed'+String(i+1).padStart(2,'0'),roomId:x[0],roomName:r.n,building:B[r.b]?B[r.b].n:'',room:r.r,date:dayOffset(x[1]),start:x[2],end:x[3],purpose:x[4],participants:x[5],bookedBy:x[6],status:x[7],remarks:'',createdAt:new Date().toISOString()};
+    return{id:'seed'+String(i+1).padStart(2,'0'),roomId:x[0],roomName:r.n,building:B[r.b]?B[r.b].n:'',room:r.r||r.n,date:dayOffset(x[1]),start:x[2],end:x[3],purpose:x[4],participants:x[5],bookedBy:x[6],status:x[7],remarks:'',createdAt:new Date().toISOString()};
   });
 }
 /* Seed facility reports; created once so the student and admin views share the same records. */
 function seedReports(){
   const rows=[
-    {id:'RPT-2026-001',fac:'Computer and Networking Labs',cat:'Air Conditioning',code:'F-L2',title:'Air conditioning not cooling',desc:'The unit above the whiteboard runs but blows warm air. The room gets uncomfortable during afternoon labs.',sev:'High',status:'In Progress',age:3,loc:'Near the whiteboard',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Technician scheduled to inspect the compressor this Friday.',notes:'',timeline:[
+    {id:'RPT-2026-001',rid:'f',cat:'Air Conditioning',title:'Air conditioning not cooling',desc:'The unit above the whiteboard runs but blows warm air. The room gets uncomfortable during afternoon sessions.',sev:'High',status:'In Progress',age:3,loc:'Near the whiteboard',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Technician scheduled to inspect the compressor this Friday.',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Adam Mukhtar.',by:'Adam Mukhtar',ago:3},
       {status:'Under Review',note:'Facilities team acknowledged the report.',by:'Facilities Admin',ago:2},
       {status:'In Progress',note:'Technician scheduled to inspect the compressor this Friday.',by:'Facilities Admin',ago:1}
     ]},
-    {id:'RPT-2026-002',fac:'Standard Lecture Rooms',cat:'Projector/Display',code:'F203',title:'Projector flickers during lectures',desc:'The projector image flickers every few minutes and sometimes loses signal. It happened in two sessions this week.',sev:'Medium',status:'Submitted',age:2,loc:'Front lecturer desk',reporter:{name:'Nurul Aina',studentId:'071882'},remarks:'',notes:'',timeline:[
+    {id:'RPT-2026-002',rid:'a',cat:'Faulty Projector',title:'Projector flickers during lectures',desc:'The projector image flickers every few minutes and sometimes loses signal. It happened in two sessions this week.',sev:'Medium',status:'Submitted',age:2,loc:'Front lecturer desk',reporter:{name:'Nurul Aina',studentId:'071882'},remarks:'',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Nurul Aina.',by:'Nurul Aina',ago:2}
     ]},
-    {id:'RPT-2026-003',fac:'Computer and Networking Labs',cat:'Internet/Wi-Fi',code:'F-L1',title:'Weak Wi-Fi in the computer lab',desc:'The signal drops at the back row of workstations. Opening lecture slides takes several attempts.',sev:'Medium',status:'Resolved',age:8,loc:'Back row of workstations',reporter:{name:'Aisyah Rahim',studentId:'070331'},remarks:'An additional access point was installed near the lab entrance.',notes:'Access point installed and signal confirmed stable.',timeline:[
+    {id:'RPT-2026-003',rid:'e',cat:'Internet / Wi-Fi',title:'Weak Wi-Fi in the computer lab',desc:'The signal drops at the back row of workstations. Opening lecture slides takes several attempts.',sev:'Medium',status:'Resolved',age:8,loc:'Back row of workstations',reporter:{name:'Aisyah Rahim',studentId:'070331'},remarks:'An additional access point was installed near the lab entrance.',notes:'Access point installed and signal confirmed stable.',timeline:[
       {status:'Submitted',note:'Report submitted by Aisyah Rahim.',by:'Aisyah Rahim',ago:8},
       {status:'Under Review',note:'Network team assigned to investigate.',by:'Facilities Admin',ago:7},
       {status:'In Progress',note:'Site survey completed; access point ordered.',by:'Facilities Admin',ago:5},
       {status:'Resolved',note:'An additional access point was installed near the lab entrance. Signal confirmed stable.',by:'Facilities Admin',ago:4}
     ]},
-    {id:'RPT-2026-004',fac:'Information Technology Lab',cat:'Furniture',code:'B104',title:'Broken stool at the lab bench',desc:'One of the stools at the front bench has a cracked seat and wobbles when used.',sev:'Low',status:'Resolved',age:12,loc:'Front lab bench',reporter:{name:'Muhammad Irfan',studentId:'072009'},remarks:'Damaged stool replaced.',notes:'Replaced with a new stool.',timeline:[
+    {id:'RPT-2026-004',rid:'j',cat:'Furniture',title:'Broken stool at the lab bench',desc:'One of the stools at the front bench has a cracked seat and wobbles when used.',sev:'Low',status:'Resolved',age:12,loc:'Front lab bench',reporter:{name:'Muhammad Irfan',studentId:'072009'},remarks:'Damaged stool replaced.',notes:'Replaced with a new stool.',timeline:[
       {status:'Submitted',note:'Report submitted by Muhammad Irfan.',by:'Muhammad Irfan',ago:12},
       {status:'In Progress',note:'Replacement requested from store.',by:'Facilities Admin',ago:10},
       {status:'Resolved',note:'The damaged stool was replaced by the facilities team.',by:'Facilities Admin',ago:9}
     ]},
-    {id:'RPT-2026-005',fac:'Computer and Networking Labs',cat:'Lighting',code:'F-L1',title:'Two ceiling lights not working',desc:'Two fluorescent lights above the last row of workstations have been out since Monday, leaving that corner quite dark.',sev:'High',status:'Under Review',age:1,loc:'Last row of workstations',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Assigned to electrical maintenance.',notes:'',timeline:[
+    {id:'RPT-2026-005',rid:'g',cat:'Lighting',title:'Two ceiling lights not working',desc:'Two fluorescent lights above the last row of workstations have been out since Monday, leaving that corner quite dark.',sev:'High',status:'Under Review',age:1,loc:'Last row of workstations',reporter:{name:'Adam Mukhtar',studentId:'072456'},remarks:'Assigned to electrical maintenance.',notes:'',timeline:[
       {status:'Submitted',note:'Report submitted by Adam Mukhtar.',by:'Adam Mukhtar',ago:1},
       {status:'Under Review',note:'Assigned to electrical maintenance.',by:'Facilities Admin',ago:0}
     ]}
   ];
   return rows.map(x=>{
-    const room=SEED_ROOMS.find(r=>r.r===x.code)||{};
+    const room=SEED_ROOMS.find(r=>r.id===x.rid)||{};
     const created=dayOffset(-x.age)+'T10:00:00.000Z';
     const tl=(x.timeline||[]).map(t=>({status:t.status,note:t.note,by:t.by,at:dayOffset(-t.ago)+'T10:00:00.000Z'}));
     const updated=tl.length?tl[tl.length-1].at:created;
-    return {id:x.id,facility:x.fac||'',category:x.cat,building:room.b||'F',buildingName:B[room.b]?B[room.b].n:'Block F',roomId:room.id||'',room:room.r||x.code,roomName:room.n||'',specificLocation:x.loc||'',title:x.title,description:x.desc,severity:x.sev,image:null,status:x.status,adminRemarks:x.remarks||'',resolutionNotes:x.notes||'',reporter:x.reporter,reportedBy:x.reporter.name,createdAt:created,updatedAt:updated,timeline:tl};
+    return {id:x.id,facility:room.c||'',category:x.cat,building:room.b||'F',buildingName:B[room.b]?B[room.b].n:'',roomId:room.id||'',room:room.r||room.n||'',roomName:room.n||'',specificLocation:x.loc||'',title:x.title,description:x.desc,severity:x.sev,image:null,status:x.status,adminRemarks:x.remarks||'',resolutionNotes:x.notes||'',reporter:x.reporter,reportedBy:x.reporter.name,createdAt:created,updatedAt:updated,timeline:tl};
   });
 }
 function initData(){
-  if(lsGet(ROOMKEY)===null)lsSet(ROOMKEY,JSON.stringify(SEED_ROOMS));
+  // refresh rooms once when the seed set changes (e.g. old campus -> FIK building)
+  if(lsGet('uniszafind-rooms-seed')!=='fik'||lsGet(ROOMKEY)===null){
+    lsSet(ROOMKEY,JSON.stringify(SEED_ROOMS));
+    lsSet('uniszafind-rooms-seed','fik');
+  }
   if(lsGet(BKKEY)===null)lsSet(BKKEY,JSON.stringify(seedBookings()));
   if(lsGet(REPORTKEY)===null){
     lsSet(REPORTKEY,JSON.stringify(seedReports()));
@@ -102,9 +106,10 @@ function loadRooms(){try{const a=JSON.parse(lsGet(ROOMKEY));if(Array.isArray(a))
 function saveRooms(list){R=list;lsSet(ROOMKEY,JSON.stringify(list))}
 let R=loadRooms();
 
-const CATS=['All','Lecture Room','Laboratory','Faculty Building','Facility'];
-const CL={'Lecture Room':'Lecture Rooms','Laboratory':'Laboratories','Faculty Building':'Faculty Buildings','Facility':'Facilities'};
-const DEF={q:'',cat:'All',sort:'near',sel:null,saved:[],recent:['Lecture Hall A','Block F, Room 203'],step:0,list:false,big:false,prevUrl:''};
+const CATS=['All','Classrooms and Lecture Spaces','Laboratories'];
+const CL={'Classrooms and Lecture Spaces':'Classrooms & Lecture Spaces','Laboratories':'Laboratories'};
+const CAT_ALIAS={'Lecture Room':'Classrooms and Lecture Spaces','Laboratory':'Laboratories'};
+const DEF={q:'',cat:'All',sort:'near',sel:null,saved:[],recent:['D5-0-10 — Classroom','Makmal Teknologi Maklumat'],step:0,list:false,big:false,prevUrl:''};
 const KEY='uniszafind';
 
 const $=s=>document.querySelector(s);
@@ -146,7 +151,7 @@ function timelineHTML(r,date){
   const now=date===todayStr()?nowTime():'';
   return `<div class="timeline">`+r.slots.map(s=>{
     const b=bs.find(x=>overlaps(s.s,s.e,x)),live=now&&s.s<=now&&now<s.e;
-    return `<div class="slot ${b?'busy':'free'} ${live?'now':''}"><span class="slot-time">${esc(s.s)}<span class="mu"> – </span>${esc(s.e)}</span><div class="slot-body">${b?`<b>${esc(b.purpose)}</b><span class="cap mu">${esc(b.bookedBy||'Campus user')} · ${esc(b.roomName||r.n)} (${esc(b.room||r.r)})</span>`:`<b>Available</b><span class="cap mu">Open for booking</span>`}</div><span class="pill status-${b?'booked':'available'}">${live?'Now · ':''}${b?'Occupied':'Free'}</span></div>`;
+    return `<div class="slot ${b?'busy':'free'} ${live?'now':''}"><span class="slot-time">${esc(s.s)}<span class="mu"> – </span>${esc(s.e)}</span><div class="slot-body">${b?`<b>${esc(b.purpose)}</b><span class="cap mu">${esc(b.bookedBy||'Campus user')} · ${esc(b.roomName||r.n)}${b.room&&b.room!==(b.roomName||r.n)?` (${esc(b.room)})`:''}</span>`:`<b>Available</b><span class="cap mu">Open for booking</span>`}</div><span class="pill status-${b?'booked':'available'}">${live?'Now · ':''}${b?'Occupied':'Free'}</span></div>`;
   }).join('')+`</div>`;
 }
 function bookingInfoHTML(r,date){
@@ -154,7 +159,7 @@ function bookingInfoHTML(r,date){
   if(!bs.length)return `<div class="empty card"><b>No bookings on this date</b><p class="mu">Every published slot is open for booking.</p></div>`;
   return bs.map(b=>`<div class="card" style="padding:16px;margin-bottom:12px">
     <div class="row sp"><b>${esc(b.roomName||r.n)}</b><span class="pill status-booked">Approved</span></div>
-    <div class="cap mu" style="margin-top:2px">Room ${esc(b.room||r.r)} · ${esc(b.building||B[r.b].n)}</div>
+    <div class="cap mu" style="margin-top:2px">${b.room&&b.room!==(b.roomName||r.n)?`Room ${esc(b.room)} · `:''}${esc(b.building||B[r.b].n)}</div>
     <div class="kv"><span class="mu">Date</span><b>${esc(b.date)}</b></div>
     <div class="kv"><span class="mu">Start time</span><b>${esc(b.start)}</b></div>
     <div class="kv"><span class="mu">End time</span><b>${esc(b.end)}</b></div>
@@ -176,6 +181,7 @@ function save(){
   try{window.name='uniszafind:'+val}catch(e){}
 }
 const S=load();
+if(CAT_ALIAS[S.cat])S.cat=CAT_ALIAS[S.cat];
 
 /* icon sprite (injected once, so every page can use <use href="#i-…">) */
 document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-h" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-b" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol><symbol id="i-u" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol><symbol id="i-p" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-n" viewBox="0 0 24 24"><path d="M12 3l7 17-7-4-7 4z"/></symbol><symbol id="i-k" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-a" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M12 5v6M9 8h6"/></symbol></svg>`);
@@ -196,26 +202,26 @@ function renderNav(){
 
 function chipHTML(){return `<div class="chips" role="group" aria-label="Filter by type">${CATS.map(c=>`<button class="chip" data-a="chip" data-c="${c}" aria-pressed="${S.cat===c}">${c==='All'?'All':CL[c]}</button>`).join('')}</div>`}
 function renderChips(){const el=$('#chips');if(el)el.innerHTML=chipHTML()}
-function rcard(r){return `<a class="card res" href="${url('details',{id:r.id})}"><div class="ib">${ic('p')}</div><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><div class="cap mu">${esc(r.r)} · ${esc(B[r.b]?B[r.b].n:'')} · ${esc(r.f)}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="pill">${esc(r.c)}</span>${statusBadge(r)}</div></div>${ic('r')}</a>`}
-function emptyHTML(){return `<div class="empty card"><div class="ib">${ic('s')}</div><b>No classrooms found</b><p class="mu">Check the spelling, or try a room number such as “F203” or a building name.</p><button class="btn s" data-a="clear">Clear search and filters</button></div>`}
+function rcard(r){return `<a class="card res" href="${url('details',{id:r.id})}"><div class="ib">${ic('p')}</div><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><div class="cap mu">${[r.r,B[r.b]?B[r.b].n:'',r.f].filter(Boolean).map(esc).join(' · ')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="pill">${esc(r.c)}</span>${statusBadge(r)}</div></div>${ic('r')}</a>`}
+function emptyHTML(){return `<div class="empty card"><div class="ib">${ic('s')}</div><b>No classrooms found</b><p class="mu">Check the spelling, or try a facility such as “D5-0-10” or “Makmal iMac”.</p><button class="btn s" data-a="clear">Clear search and filters</button></div>`}
 
 function mapSVG(sel,route){
   let d=sel?door(sel):null,p=d?[[170,260],[170,125],[d.x,125],[d.x,d.y]]:null,pts=p?p.map(a=>a.join(',')).join(' '):'';
   return `<svg class="map" viewBox="0 0 340 290" role="img" aria-label="Campus map${sel?' with route to '+esc(B[sel].n):''}"><rect x="0" y="118" width="340" height="14" fill="var(--bd)"/><rect x="163" y="118" width="14" height="172" fill="var(--bd)"/>`+
-  Object.entries(B).map(([k,b])=>`<g ${route?'':`data-a="bld" data-id="${k}" style="cursor:pointer" role="button" tabindex="0" aria-label="${esc(b.n)}"`}><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${k===sel?'var(--pr)':'var(--sf)'}" stroke="var(--in)"/><text x="${b.x+b.w/2}" y="${b.y+b.h/2+4}" text-anchor="middle" style="fill:${k===sel?'var(--onp)':'var(--tx)'}">${esc(b.n)}</text></g>`).join('')+
+  Object.entries(B).map(([k,b])=>`<g ${route?'':`data-a="bld" data-id="${k}" style="cursor:pointer" role="button" tabindex="0" aria-label="${esc(b.n)}"`}><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${k===sel?'var(--pr)':'var(--sf)'}" stroke="var(--in)"/><text x="${b.x+b.w/2}" y="${b.y+b.h/2+4}" text-anchor="middle" style="fill:${k===sel?'var(--onp)':'var(--tx)'}">${esc(b.short||b.n)}</text></g>`).join('')+
   (p?`<polyline points="${pts}" fill="none" stroke="var(--sc)" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/>`:'')+
   `<circle cx="170" cy="260" r="9" fill="var(--sc)" stroke="#fff" stroke-width="3"/><text x="170" y="282" text-anchor="middle">You are here</text>`+
   (d?`<path transform="translate(${d.x-12} ${d.y-(d.top?0:24)})" d="M12 22s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" fill="var(--er)"/>`:'')+`</svg>`
 }
 function door(id){const b=B[id],top=b.y<120,x=b.x+b.w/2;return{x,y:top?b.y+b.h:b.y,top}}
-function steps(r){const b=B[r.b].n;return['Head north along Main Walk',`Turn at the junction toward ${b}`,`Enter ${b} and go to ${r.f.toLowerCase()}`,`${r.n} (${r.r}) is on your right`]}
+function steps(r){const b=B[r.b].n,f=r.f?` and go to ${r.f.toLowerCase()}`:'',code=r.r?` (${r.r})`:'';return['Head north along Main Walk',`Turn at the junction toward ${b}`,`Enter ${b}${f}`,`${r.n}${code} is on your right`]}
 
 /* --- page initialisers --- */
 function initHome(){
   $('#logoIcon').innerHTML=ic('p');
-  $('#quick').innerHTML=Object.entries(CL).map(([k,l])=>`<a class="card tile" href="${url('results',{cat:k})}"><span class="ib">${ic(k==='Facility'?'c':k==='Laboratory'?'n':k==='Lecture Room'?'h':'p')}</span>${esc(l)}</a>`).join('');
+  $('#quick').innerHTML=Object.entries(CL).map(([k,l])=>`<a class="card tile" href="${url('results',{cat:k})}"><span class="ib">${ic(k==='Laboratories'?'n':'h')}</span>${esc(l)}</a>`).join('');
   $('#recent').innerHTML=S.recent.map(t=>`<a class="item" href="${url('results',{q:t})}"><span class="mu">${ic('k')}</span><span style="flex:1">${esc(t)}</span><span class="mu">${ic('r')}</span></a>`).join('');
-  $('#nearby').innerHTML=[['F','3 min walk'],['L','5 min walk']].map(([k,m])=>`<a class="card tile" style="flex-direction:column;align-items:flex-start;padding:12px" href="${url('results',{q:B[k].n})}"><span class="ib">${ic('p')}</span>${esc(B[k].n)}<span class="cap mu">${m}</span></a>`).join('');
+  $('#nearby').innerHTML=[['F','2 min walk']].map(([k,m])=>`<a class="card tile" style="flex-direction:column;align-items:flex-start;padding:12px" href="${url('results',{q:B[k].n})}"><span class="ib">${ic('p')}</span>${esc(B[k].n)}<span class="cap mu">${m}</span></a>`).join('');
 }
 
 function suggestionsHTML(){
@@ -244,7 +250,7 @@ function renderResults(){
 }
 function initResults(){
   const c=param('cat'),q=param('q');
-  if(c!==null){S.cat=c;if(q===null)S.q=''}
+  if(c!==null){S.cat=CAT_ALIAS[c]||c;if(q===null)S.q=''}
   if(q!==null){S.q=q;if(c===null)S.cat='All'}
   save();renderResults();
 }
@@ -266,11 +272,11 @@ function initDetails(){
   $('[data-back]').setAttribute('href',url('results'));
   $('#details').innerHTML=`<img class="room-shot" src="${asset(r.img)}" alt="${esc(r.n)}">
  <span class="pill" style="margin-top:16px">${esc(r.c)}</span> <span class="pill status-${st.key}" id="detailStatus">${st.label}</span>
- <h1 style="margin-top:8px">${esc(r.n)}</h1><p class="mu" style="margin:0 0 16px">Room ${esc(r.r)} · ${esc(B[r.b]?B[r.b].n:'')}</p>
+ <h1 style="margin-top:8px">${esc(r.n)}</h1><p class="mu" style="margin:0 0 16px">${[r.r,B[r.b]?B[r.b].n:''].filter(Boolean).map(esc).join(' · ')}</p>
  <p class="mu" style="margin:0 0 16px">${esc(r.desc)}</p>
- <div class="grid"><div class="card" style="padding:12px"><div class="cap mu">Building</div><b>${esc(B[r.b]?B[r.b].n:'')}</b></div><div class="card" style="padding:12px"><div class="cap mu">Floor</div><b>${esc(r.f)}</b></div></div>
- <div class="grid" style="margin-top:12px"><div class="card" style="padding:12px"><div class="cap mu">Capacity</div><b>${r.cap} people</b></div><div class="card" style="padding:12px"><div class="cap mu">Room code</div><b>${esc(r.r)}</b></div></div>
- <div class="sec"><div class="row sp"><h2>Facilities</h2><a class="chip" href="${url('report')}">${ic('n')}Report an issue</a></div><div style="display:flex;flex-wrap:wrap;gap:8px">${r.fac.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}</div></div>
+ <div class="grid"><div class="card" style="padding:12px"><div class="cap mu">Building</div><b>${esc(B[r.b]?B[r.b].n:'')}</b></div><div class="card" style="padding:12px"><div class="cap mu">Floor</div><b>${esc(r.f||'—')}</b></div></div>
+ <div class="grid" style="margin-top:12px"><div class="card" style="padding:12px"><div class="cap mu">Capacity</div><b>${r.cap} people</b></div><div class="card" style="padding:12px"><div class="cap mu">Room code</div><b>${esc(r.r||'—')}</b></div></div>
+ <div class="sec"><div class="row sp"><h2>Facilities</h2><a class="chip" href="${url('report',{room:r.id})}">${ic('n')}Report an issue</a></div><div style="display:flex;flex-wrap:wrap;gap:8px">${r.fac.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}</div></div>
  <div class="sec"><div class="row sp"><h2>Booking schedule</h2><label class="cap mu" for="detailDate">Date <input type="date" id="detailDate" class="inline-date" value="${todayStr()}"></label></div><p class="cap mu" style="margin:0 0 10px">Published slots: ${esc(slotsText(r))}</p><div id="detailTimeline"></div></div>
  <div class="sec"><h2>Booking information</h2><p class="cap mu" style="margin:0 0 10px">Approved reservations for the selected date</p><div id="detailBookingInfo"></div></div>
  <div class="sec"><h2>Direction preview</h2>${mapSVG(r.b,1)}<p class="cap mu">About ${r.m} min walk from your location</p></div>
@@ -346,7 +352,7 @@ function initBooking(){
   S.sel=r;save();
   $('[data-back]').setAttribute('href',url('details',{id:r.id}));
   const st=roomStatus(r);
-  $('#bookingRoom').innerHTML=`<img class="room-shot" src="${asset(r.img)}" alt="${esc(r.n)}"><h3 style="margin-top:12px">${esc(r.n)}</h3><p class="cap mu" style="margin:4px 0 12px">${esc(r.r)} · ${esc(B[r.b]?B[r.b].n:'')} · ${esc(r.f)}</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">Capacity ${r.cap}</span><span class="pill">${esc(r.c)}</span><span class="pill status-${st.key}">${st.label}</span></div><p class="cap mu" style="margin:12px 0 0">${esc(r.desc)}</p>`;
+  $('#bookingRoom').innerHTML=`<img class="room-shot" src="${asset(r.img)}" alt="${esc(r.n)}"><h3 style="margin-top:12px">${esc(r.n)}</h3><p class="cap mu" style="margin:4px 0 12px">${[r.r,B[r.b]?B[r.b].n:'',r.f].filter(Boolean).map(esc).join(' · ')}</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">Capacity ${r.cap}</span><span class="pill">${esc(r.c)}</span><span class="pill status-${st.key}">${st.label}</span></div><p class="cap mu" style="margin:12px 0 0">${esc(r.desc)}</p>`;
   $('#bkDate').min=todayStr();$('#bkDate').value=todayStr();
   $('#bkParticipants').max=r.cap;$('#bkParticipants').value=1;
   $('#bkRoom').value=r.id;
@@ -363,7 +369,7 @@ function initBookings(){
   }else banner.innerHTML='';
   $('#bookings').innerHTML=list.length?list.map(b=>{const r=R.find(x=>x.id===b.roomId)||{};
     return `<div class="card" style="padding:16px;margin-bottom:12px"><div class="row sp"><b>${esc(b.roomName||r.n||'Classroom')}</b><span class="pill status-${b.status==='pending'?'partial':'free'}">${b.status==='pending'?'Pending approval':'Confirmed'}</span></div>
- <div class="cap mu" style="margin-top:4px">${esc(b.building||'')} · ${esc(b.room||'')}</div>
+ <div class="cap mu" style="margin-top:4px">${esc(b.building||'')}${b.room&&b.room!==(b.roomName||r.n)?` · ${esc(b.room)}`:''}</div>
  <div class="row sp" style="margin-top:12px"><span class="cap mu">Date</span><b class="cap">${esc(b.date)}</b></div>
  <div class="row sp" style="margin-top:4px"><span class="cap mu">Time</span><b class="cap">${esc(b.start)} – ${esc(b.end)}</b></div>
  <div class="row sp" style="margin-top:4px"><span class="cap mu">Purpose</span><b class="cap" style="text-align:right">${esc(b.purpose)}</b></div>
@@ -375,8 +381,8 @@ function initBookings(){
 }
 
 /* --- facility reports --- */
-const FACILITIES=['Information Technology Lab','Database Lab','Multimedia Lab','iMac Lab','Virtual Reality Lab','Computer and Networking Labs','Standard Lecture Rooms','Academic and Administration Complex Lecture Rooms'];
-const REPORT_CATS=['Computer/Workstation','Projector/Display','Internet/Wi-Fi','Air Conditioning','Lighting','Electrical Socket','Furniture','Whiteboard','Cleanliness','Other'];
+const REPORT_BUILDING='FIK Building, UniSZA Besut Campus';
+const REPORT_CATS=['Faulty Projector','Computer / Workstation','Internet / Wi-Fi','Air Conditioning','Lighting','Electrical Socket','Furniture','Other'];
 const SEVERITIES=['Low','Medium','High','Critical'];
 const REPORT_STATUS=['Submitted','Under Review','In Progress','Resolved','Rejected'];
 const REPORTER={name:'Adam Mukhtar',studentId:'072456'};
@@ -389,7 +395,7 @@ function normReport(r){
   if(!o.reporter.name)o.reporter.name='Student';
   if(!Array.isArray(o.timeline)||!o.timeline.length){o.timeline=[reportStamp(o.status||'Submitted','Report submitted.',o.reporter.name)]}
   if(o.adminResponse&&!o.adminRemarks){o.adminRemarks=o.adminResponse;} // compat with early draft records
-  if(!o.facility){try{const rm=(JSON.parse(lsGet(ROOMKEY))||[]).find(x=>x.id===o.roomId);if(rm)o.facility=rm.c==='Laboratory'?'Computer and Networking Labs':rm.c==='Lecture Room'?'Standard Lecture Rooms':rm.c==='Faculty Building'?'Academic and Administration Complex Lecture Rooms':''}catch(e){}} // derive for records saved before facility type existed
+  if(!o.facility){try{const rm=(JSON.parse(lsGet(ROOMKEY))||[]).find(x=>x.id===o.roomId);if(rm)o.facility=rm.c||''}catch(e){}} // derive for records saved before facility type existed
   return o;
 }
 function loadReports(){
@@ -423,67 +429,42 @@ function reportTimelineHTML(r){
   if(!tl.length)return '<p class="cap mu">No timeline recorded.</p>';
   return '<div class="timeline" style="gap:0">'+tl.map((t,i)=>`<div class="slot ${i===tl.length-1?'now':''}"><span class="slot-time" style="min-width:150px">${esc(fmtDateTime(t.at))}</span><div class="slot-body"><b>${esc(t.status||'Update')}</b><span class="cap mu">${esc(t.note||'')}${t.by?` · ${esc(t.by)}`:''}</span></div></div>`).join('')+'</div>';
 }
-let reportImageData=null;
-function fillReportRooms(){
-  const b=$('#rpBuilding')&&$('#rpBuilding').value,sel=$('#rpRoom');if(!sel)return;
-  const rooms=R.filter(r=>r.b===b);
-  sel.innerHTML='<option value="">Select room</option>'+rooms.map(r=>`<option value="${esc(r.id)}">${esc(r.n)} (${esc(r.r)})</option>`).join('');
-  sel.disabled=!rooms.length;
-}
-function readReportImage(file){
-  const box=$('#reportImageError'),prev=$('#rpPreview'),clear=$('#rpClearImage');
-  const fail=m=>{
-    reportImageData=null;
-    if(prev){prev.classList.remove('on');prev.removeAttribute('src')}
-    if(clear)clear.hidden=true;
-    if(box){box.textContent=m;box.classList.add('on')}
-  };
-  if(box){box.textContent='';box.classList.remove('on')}
-  if(!file){reportImageData=null;if(prev)prev.classList.remove('on');if(clear)clear.hidden=true;return}
-  if(!/^image\//.test(file.type))return fail('Choose an image file (JPG, PNG or similar).');
-  // shortcut: one inline base64 photo capped at 800 KB; upgrade to compressed upload if larger photos are needed
-  if(file.size>800*1024)return fail('Image must be under 800 KB.');
-  const reader=new FileReader();
-  reader.onload=()=>{reportImageData=reader.result;if(prev){prev.src=reader.result;prev.classList.add('on')}if(clear)clear.hidden=false};
-  reader.onerror=()=>fail('The image could not be read. Try another file.');
-  reader.readAsDataURL(file);
+const REPORT_GROUPS=['Classrooms and Lecture Spaces','Laboratories'];
+function reportRoomLabel(r){return r.r&&!r.n.includes(r.r)?`${r.n} (${r.r})`:r.n}
+function fillReportRooms(selected){
+  const sel=$('#rpRoom');if(!sel)return;
+  sel.innerHTML='<option value="">Select facility</option>'+REPORT_GROUPS.map(g=>
+    `<optgroup label="${esc(g)}">`+
+    R.filter(r=>r.c===g).map(r=>`<option value="${esc(r.id)}">${esc(reportRoomLabel(r))}</option>`).join('')+
+    '</optgroup>'
+  ).join('');
+  sel.value=selected||'';
 }
 function initReport(){
   const form=$('#reportForm');if(!form)return;
-  $('#rpFacility').innerHTML='<option value="">Select facility type</option>'+FACILITIES.map(f=>`<option>${esc(f)}</option>`).join('');
   $('#rpCategory').innerHTML='<option value="">Select category</option>'+REPORT_CATS.map(c=>`<option>${esc(c)}</option>`).join('');
-  $('#rpBuilding').innerHTML='<option value="">Select building</option>'+Object.entries(B).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
-  $('#rpSeverity').innerHTML='<option value="">Select severity</option>'+SEVERITIES.map(s=>`<option>${esc(s)}</option>`).join('');
-  fillReportRooms();
-  $('#rpBuilding').addEventListener('change',fillReportRooms);
-  $('#rpImage').addEventListener('change',e=>readReportImage(e.target.files[0]));
-  $('#rpClearImage').addEventListener('click',()=>{const i=$('#rpImage');if(i)i.value='';readReportImage(null)});
+  const preset=param('room')||param('roomId')||'';
+  const presetRoom=preset&&R.find(r=>r.id===preset||(r.r&&r.r.toLowerCase()===preset.toLowerCase())||r.n.toLowerCase()===preset.toLowerCase());
+  fillReportRooms(presetRoom?presetRoom.id:'');
   form.addEventListener('submit',e=>{
     e.preventDefault();
     const box=$('#reportError');
     const show=m=>{if(box){box.textContent=m;box.classList.add('on');box.scrollIntoView({block:'nearest'})}};
-    const category=$('#rpCategory').value,building=$('#rpBuilding').value,roomId=$('#rpRoom').value;
-    const facility=$('#rpFacility').value;
-    const title=$('#rpTitle').value.trim(),description=$('#rpDesc').value.trim(),severity=$('#rpSeverity').value;
-    const specific=($('#rpLocation')?$('#rpLocation').value:'').trim();
+    const category=$('#rpCategory').value,roomId=$('#rpRoom').value;
+    const description=$('#rpDesc').value.trim();
     const room=R.find(r=>r.id===roomId);
-    if(!facility)return show('Choose the facility type.');
+    if(!room)return show('Choose the facility where the issue is.');
     if(!category)return show('Choose an issue category.');
-    if(!building||!room)return show('Choose the building and room where the issue is.');
-    if(title.length<4)return show('Enter a short issue title (at least 4 characters).');
     if(description.length<10)return show('Describe the issue in at least 10 characters (what happened and where).');
-    if(!severity)return show('Choose a severity level.');
     if(box){box.textContent='';box.classList.remove('on')}
     const list=loadReports(),now=new Date().toISOString();
-    const report={id:nextReportId(list),facility:facility,category:category,building:building,buildingName:B[building].n,roomId:room.id,room:room.r,roomName:room.n,specificLocation:specific,title:title,description:description,severity:severity,image:reportImageData,status:'Submitted',adminRemarks:'',resolutionNotes:'',reporter:Object.assign({},REPORTER),reportedBy:REPORTER.name,createdAt:now,updatedAt:now,timeline:[reportStamp('Submitted','Report submitted by '+REPORTER.name+'.',REPORTER.name)]};
+    const report={id:nextReportId(list),facility:room.c,category:category,building:room.b||'F',buildingName:REPORT_BUILDING,roomId:room.id,room:room.r||room.n,roomName:room.n,specificLocation:'',title:category,description:description,severity:'Medium',image:null,status:'Submitted',adminRemarks:'',resolutionNotes:'',reporter:Object.assign({},REPORTER),reportedBy:REPORTER.name,createdAt:now,updatedAt:now,timeline:[reportStamp('Submitted','Report submitted by '+REPORTER.name+'.',REPORTER.name)]};
     list.push(report);
-    if(!saveReports(list))return show('Could not save this report (the photo may be too large for this browser). Try removing the photo.');
+    if(!saveReports(list))return show('Could not save this report in this browser.');
     const ok=$('#reportSuccess');
-    if(ok){ok.innerHTML=`<b>Report ${esc(report.id)} submitted.</b><div class="cap" style="margin-top:6px">${esc(report.facility)} · ${esc(report.category)} · ${esc(report.buildingName)} · ${esc(report.roomName)} (${esc(report.room)}) · ${esc(report.severity)} severity</div><div style="margin-top:10px"><a class="chip" href="${url('my-reports',{id:report.id})}">View this report</a> <a class="chip" href="${url('my-reports')}">My reports</a></div>`;ok.hidden=false;ok.scrollIntoView({block:'nearest'})}
-    form.reset();reportImageData=null;
-    const prev=$('#rpPreview');if(prev){prev.classList.remove('on');prev.removeAttribute('src')}
-    const clear=$('#rpClearImage');if(clear)clear.hidden=true;
-    $('#rpFacility').value='';$('#rpCategory').value='';$('#rpBuilding').value='';$('#rpSeverity').value='';
+    if(ok){ok.innerHTML=`<b>Report ${esc(report.id)} submitted.</b><div class="cap" style="margin-top:6px">${esc(report.roomName)} · ${esc(report.buildingName)} · ${esc(report.category)}</div><div style="margin-top:10px"><a class="chip" href="${url('my-reports',{id:report.id})}">View this report</a> <a class="chip" href="${url('my-reports')}">My reports</a></div>`;ok.hidden=false;ok.scrollIntoView({block:'nearest'})}
+    form.reset();
+    $('#rpCategory').value='';
     fillReportRooms();
     toast('Report '+report.id+' submitted');
   });
@@ -502,10 +483,10 @@ function initMyReports(){
       <h2 style="margin-top:8px">${esc(r.title)}</h2>
       <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${severityPill(r.severity)}${reportStatusPill(r.status)}<span class="pill">${esc(r.id)}</span></div>
       <div class="card" style="padding:16px;margin-top:16px">
-        <div class="kv"><span class="mu">Facility</span><b>${esc(r.facility||'-')}</b></div>
+        ${r.facility?`<div class="kv"><span class="mu">Facility</span><b>${esc(r.facility)}</b></div>`:''}
         <div class="kv"><span class="mu">Category</span><b>${esc(r.category)}</b></div>
         <div class="kv"><span class="mu">Building</span><b>${esc(r.buildingName||'-')}</b></div>
-        <div class="kv"><span class="mu">Room</span><b>${esc(r.roomName||'-')} ${r.room?`(${esc(r.room)})`:''}</b></div>
+        <div class="kv"><span class="mu">Facility</span><b>${esc(r.roomName||r.room||'-')} ${r.room&&!String(r.roomName||'').includes(r.room)?`(${esc(r.room)})`:''}</b></div>
         ${r.specificLocation?`<div class="kv"><span class="mu">Specific location</span><b>${esc(r.specificLocation)}</b></div>`:''}
         <div class="kv"><span class="mu">Reported by</span><b>${esc(who.name||'Student')}${who.studentId?` (${esc(who.studentId)})`:''}</b></div>
         <div class="kv"><span class="mu">Date submitted</span><b>${esc(fmtDateTime(r.createdAt))}</b></div>
@@ -573,7 +554,7 @@ document.addEventListener('submit',e=>{
   box.textContent='';box.classList.remove('on');
   const list=loadBookings();
   const room=B[r.b]||{n:''};
-  list.push({id:'bk'+Date.now(),roomId:r.id,roomName:r.n,building:room.n,room:r.r,date:f.date,start:f.start,end:f.end,purpose:f.purpose.trim(),participants:Number(f.participants),remarks:f.remarks.trim(),bookedBy:'Adam Mukhtar',status:'approved',createdAt:new Date().toISOString()});
+  list.push({id:'bk'+Date.now(),roomId:r.id,roomName:r.n,building:room.n,room:r.r||r.n,date:f.date,start:f.start,end:f.end,purpose:f.purpose.trim(),participants:Number(f.participants),remarks:f.remarks.trim(),bookedBy:'Adam Mukhtar',status:'approved',createdAt:new Date().toISOString()});
   saveBookings(list);
   nav('bookings',{new:'1'});
 });

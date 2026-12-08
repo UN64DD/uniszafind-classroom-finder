@@ -66,7 +66,7 @@ Then visit <http://localhost:8000>.
 
 Pages are plain HTML documents linked with relative URLs. Search state, saved rooms, the current route step and display preferences are stored in `sessionStorage` (with a `window.name` fallback for browsers that block storage on `file://` URLs). All links are relative, so the site works from a domain root or a GitHub Pages project subpath.
 
-Classroom records use `uniszafind-rooms`, bookings use `uniszafind-bookings`, and the mock admin session uses `uniszafind-admin`, all in `localStorage` (with a `sessionStorage` fallback). Initial rooms and bookings are seeded only when a key does not already exist, so later edits are never overwritten. No account, server or network request is involved — everything exists only in the current browser. The dataset contains twelve illustrative classrooms with capacity, facilities, availability status and bookable time slots.
+Classroom records use `uniszafind-rooms`, bookings use `uniszafind-bookings`, and the mock admin session uses `uniszafind-admin`, all in `localStorage` (with a `sessionStorage` fallback). Rooms reseed once when the bundled room set changes (tracked by `uniszafind-rooms-seed`), so existing browsers pick up the FIK Building rooms; bookings are seeded only when the key does not already exist. No account, server or network request is involved — everything exists only in the current browser. The dataset contains the FIK Building classrooms and laboratories with capacity, facilities, availability status and bookable time slots.
 
 ## Classroom booking
 
@@ -114,7 +114,7 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 
 **Visibility**
 - A high-contrast search field is placed at the top of the home and search screens, with the magnifying-glass icon and placeholder text making its purpose immediately clear.
-- Filter chips stay visible above the results: **All, Lecture Rooms, Laboratories, Faculty Buildings, Facilities**. Building blocks are also visible and labelled on the campus map.
+- Filter chips stay visible above the results: **All, Classrooms & Lecture Spaces, Laboratories**. Building blocks are also visible and labelled on the campus map.
 - The map always shows a “You are here” marker alongside the labelled buildings, so users never lose their spatial context.
 
 **Feedback**
@@ -144,7 +144,7 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 
 ### 2. Cognitive & Mobile Ergonomics Principles
 
-- **Recognition over Recall:** live suggestions, recent searches and category shortcuts (*Lecture Rooms, Computer Labs, Laboratories, Faculty Buildings, Facilities*) mean students do not need to memorise exact room numbering formats.
+- **Recognition over Recall:** live suggestions, recent searches and category shortcuts (*Classrooms & Lecture Spaces, Laboratories*) mean students do not need to memorise exact room numbering formats.
 - **Mental Model Alignment:** the campus map reflects the physical layout with named blocks, a main walkway, a “You are here” marker and a route path, while the step list follows familiar turn-by-turn map conventions. *Pinch-to-zoom and pan on floor plans are planned rather than implemented in this prototype.*
 - **Glanceable & Mobile Ergonomics:** thumb-friendly bottom navigation on mobile, large touch targets and concise turn-by-turn instructions support use while walking outdoors.
 - **Designing for Scanning Behaviour:** strong typographic hierarchy, high-contrast colours, clear category pills and automatic dark-theme support let students scan for the relevant room in seconds.

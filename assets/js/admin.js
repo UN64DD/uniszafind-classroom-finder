@@ -117,8 +117,8 @@ function renderRoomTable(){
   const list=filteredRooms();
   if(!list.length){el.innerHTML=`<div class="empty card"><div class="ib">${ic('s')}</div><b>No classrooms found</b><p class="mu">Try a different search or filter, or add a new classroom.</p></div>`;return}
   el.innerHTML=`<div class="table-wrap"><table class="data"><thead><tr><th>Room</th><th>Building</th><th>Floor</th><th>Capacity</th><th>Facilities</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map(r=>`<tr>
-    <td><b>${esc(r.n)}</b><div class="cap mu">${esc(r.r)}</div></td>
-    <td>${esc(B[r.b]?B[r.b].n:'')}</td><td>${esc(r.f)}</td><td>${r.cap}</td>
+    <td><b>${esc(r.n)}</b><div class="cap mu">${esc(r.r||'—')}</div></td>
+    <td>${esc(B[r.b]?B[r.b].n:'')}</td><td>${esc(r.f||'—')}</td><td>${r.cap}</td>
     <td class="cap">${esc((r.fac||[]).join(', '))}</td>
     <td>${statusBadge(r)}</td>
     <td><div class="row-act"><button class="mini" data-a="adm-room-edit" data-id="${esc(r.id)}">Edit</button><button class="mini" data-a="adm-room-toggle" data-id="${esc(r.id)}">${r.available?'Disable':'Enable'}</button><button class="mini danger" data-a="adm-room-delete" data-id="${esc(r.id)}">Delete</button></div></td>
@@ -132,9 +132,9 @@ function openRoomEditor(id){
     <form id="admRoomForm" novalidate>
       <div class="form-grid">
         <div class="field"><label for="arName">Room name</label><input id="arName" class="field-input" value="${esc(r?r.n:'')}" required></div>
-        <div class="field"><label for="arCode">Room number / code</label><input id="arCode" class="field-input" value="${esc(r?r.r:'')}" required></div>
+        <div class="field"><label for="arCode">Room number / code</label><input id="arCode" class="field-input" value="${esc(r?r.r:'')}" placeholder="Optional if the room has no code"></div>
         <div class="field"><label for="arBuilding">Building</label><select id="arBuilding" class="field-input">${opts(Object.keys(B),r?r.b:'F',Object.fromEntries(Object.entries(B).map(([k,v])=>[k,v.n])))}</select></div>
-        <div class="field"><label for="arFloor">Floor</label><select id="arFloor" class="field-input">${opts(['Ground floor','Level 1','Level 2','Level 3'],r?r.f:'Ground floor')}</select></div>
+        <div class="field"><label for="arFloor">Floor</label><select id="arFloor" class="field-input"><option value="">Not specified</option>${opts(['Ground floor','Level 1','Level 2','Level 3'],r?r.f:'')}</select></div>
         <div class="field"><label for="arCap">Capacity</label><input id="arCap" class="field-input" type="number" min="1" value="${r?r.cap:30}" required></div>
         <div class="field"><label for="arCat">Room type</label><select id="arCat" class="field-input">${opts(CATS.slice(1),r?r.c:'Classrooms and Lecture Spaces')}</select></div>
         <div class="field" style="grid-column:1/-1"><label for="arFac">Facilities (comma separated)</label><input id="arFac" class="field-input" value="${esc(r?(r.fac||[]).join(', '):'Projector, Wi-Fi')}"></div>
@@ -151,7 +151,7 @@ function openRoomEditor(id){
 function saveRoomFromForm(){
   clearError('#admRoomError');
   const name=$('#arName').value.trim(),code=$('#arCode').value.trim(),cap=Number($('#arCap').value);
-  if(!name||!code)return showError('#admRoomError','Room name and room number are required.');
+  if(!name)return showError('#admRoomError','Room name is required.');
   if(!Number.isInteger(cap)||cap<1)return showError('#admRoomError','Capacity must be a positive whole number.');
   const cat=$('#arCat').value,bookable=$('#arBookable').checked,slots=bookable?($('#arSlots').value==='all'?clone(ALL):clone(DAY)):[];
   const floorLabel=$('#arFloor').value,base={

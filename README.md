@@ -6,7 +6,7 @@ A lightweight, mobile-first prototype for finding classrooms and buildings on ca
 
 - Search rooms by name, room number, or building
 - Filter by room type and sort by nearest / name
-- Room details with facilities and a route preview on the campus map
+- Room details with facilities and a route preview on the FIK Building floor plan
 - Step-by-step walking directions
 - Save rooms for quick access
 - Classroom booking with date, time slot, purpose, participant count and remarks
@@ -14,7 +14,7 @@ A lightweight, mobile-first prototype for finding classrooms and buildings on ca
 - Per-room booking schedule/timeline with date selection, booking details and disabled occupied slots
 - Validated bookings with conflict detection and cancellation, stored entirely in the browser
 - Mock admin dashboard with classroom, booking and analytics management
-- Campus map with a tappable building list
+- FIK Building floor plan with a tappable room list
 - Optional larger-text mode and automatic dark theme support
 - Responsive layout: bottom navigation on mobile, wider centred lists on tablet, and a persistent sidebar on desktop
 
@@ -114,11 +114,11 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 
 **Visibility**
 - A high-contrast search field is placed at the top of the home and search screens, with the magnifying-glass icon and placeholder text making its purpose immediately clear.
-- Filter chips stay visible above the results: **All, Classrooms & Lecture Spaces, Laboratories**. Building blocks are also visible and labelled on the campus map.
-- The map always shows a “You are here” marker alongside the labelled buildings, so users never lose their spatial context.
+- Filter chips stay visible above the results: **All, Classrooms & Lecture Spaces, Laboratories**. Room blocks are also visible and labelled on the FIK Building floor plan.
+- The map always shows a “You are here” marker below the labelled rooms, so users never lose their spatial context.
 
 **Feedback**
-- Selecting a room opens its details immediately and its building is highlighted on the route preview, with a dashed path and destination pin showing the way.
+- Selecting a room opens its details immediately and its room is highlighted on the route preview, with a dashed path showing the way.
 - Saving a room produces an instant toast confirmation and changes the button label to “Saved – tap to remove”.
 - Navigation marks completed steps with a ✓ and ends with an explicit arrival message (“You’ve arrived at …”).
 - Confirming a booking shows a “Booking confirmed” banner on the Bookings page, and cancelling shows a toast while the list updates immediately.
@@ -128,8 +128,8 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 **Constraints**
 - Users can only choose from the defined room categories and existing buildings, so invalid filters cannot be selected.
 - The booking form prevents invalid reservations: the date cannot be in the past, the end time must follow the start, times must fall inside the room's published slots, participants cannot exceed capacity, and overlapping bookings are rejected. Rooms without booking availability show a disabled button.
-- Search is matched case-insensitively against room names, room codes and building names, so partial inputs such as `F203` work without strict formatting rules.
-- *Planned for a future version:* disabling floor-level options that do not exist for the selected block and auto-formatting room codes.
+- Search is matched case-insensitively against room names, room codes and building names, so partial inputs such as `D5-0-10` work without strict formatting rules.
+- *Planned for a future version:* disabling floor-level options that do not exist for the selected building and auto-formatting room codes.
 
 **Consistency**
 - The same icon set (magnifying glass, location pin, back arrow, bookmark, profile) and the same typography, chips, buttons and card styling are used across every screen.
@@ -140,12 +140,12 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 - The search box has a visible border, placeholder text and an icon, clearly communicating that it is editable.
 - Result cards have elevation, a drop shadow and a chevron, signalling that they can be opened.
 - The “Book Classroom” button is primary-coloured on bookable room details, with room image, building and room code shown above the form so users know exactly what they are reserving.
-- Tappable buildings on the map use a pointer cursor and labels, and all interactive controls have at least 48px touch targets.
+- Tappable rooms on the map use a pointer cursor and labels, and all interactive controls have at least 48px touch targets.
 
 ### 2. Cognitive & Mobile Ergonomics Principles
 
 - **Recognition over Recall:** live suggestions, recent searches and category shortcuts (*Classrooms & Lecture Spaces, Laboratories*) mean students do not need to memorise exact room numbering formats.
-- **Mental Model Alignment:** the campus map reflects the physical layout with named blocks, a main walkway, a “You are here” marker and a route path, while the step list follows familiar turn-by-turn map conventions. *Pinch-to-zoom and pan on floor plans are planned rather than implemented in this prototype.*
+- **Mental Model Alignment:** the FIK Building floor plan reflects the physical layout with a central corridor, named rooms, a “You are here” marker and a route path, while the step list follows familiar turn-by-turn map conventions. *Pinch-to-zoom and pan on floor plans are planned rather than implemented in this prototype.*
 - **Glanceable & Mobile Ergonomics:** thumb-friendly bottom navigation on mobile, large touch targets and concise turn-by-turn instructions support use while walking outdoors.
 - **Designing for Scanning Behaviour:** strong typographic hierarchy, high-contrast colours, clear category pills and automatic dark-theme support let students scan for the relevant room in seconds.
 
@@ -155,12 +155,12 @@ UniszaFind is designed as a low-friction wayfinding tool for students who are of
 
 | HMI Principle | UI Implementation | User Benefit |
 | --- | --- | --- |
-| Visibility | Prominent search field, persistent category chips, labelled buildings and “You are here” marker | The next action and current location are always obvious |
-| Feedback | Building highlight, dashed route, destination pin, save toast, ✓ on completed steps, arrival message, booking confirmation banner, cancel toast, inline form errors | Users know immediately whether an action succeeded and where they are |
+| Visibility | Prominent search field, persistent category chips, labelled rooms and “You are here” marker | The next action and current location are always obvious |
+| Feedback | Room highlight, dashed route, save toast, ✓ on completed steps, arrival message, booking confirmation banner, cancel toast, inline form errors | Users know immediately whether an action succeeded and where they are |
 | Constraints | Predefined categories/buildings, forgiving room-code matching, and validated booking dates/times/capacity/conflicts; planned floor-level constraints | Fewer invalid inputs and less trial and error |
 | Consistency | Shared icon set, typography, components and back behaviour across all pages | Less relearning when moving between screens |
-| Affordance | Bordered inputs, elevated cards with chevrons, prominent Book Classroom button, pointer-cursor map buildings, 48px targets | Interactive elements are easy to spot and tap |
+| Affordance | Bordered inputs, elevated cards with chevrons, prominent Book Classroom button, pointer-cursor map rooms, 48px targets | Interactive elements are easy to spot and tap |
 | Recognition over Recall | Suggestions, recent searches and category shortcuts | No need to memorise room codes or building names |
-| Mental Model Alignment | Campus-style map, route path and turn-by-turn steps | The interface matches how students think about the physical campus |
+| Mental Model Alignment | Floor plan with corridor, route path and turn-by-turn steps | The interface matches how students think about the physical campus |
 | Glanceable & Mobile Ergonomics | Bottom nav on mobile, large targets, short step text | Safe, quick use while walking between classes |
 | Designing for Scanning | High contrast, clear hierarchy, colour-coded pills, dark theme | Fast decision-making when running late |

@@ -205,16 +205,18 @@ function renderChips(){const el=$('#chips');if(el)el.innerHTML=chipHTML()}
 function rcard(r){return `<a class="card res" href="${url('details',{id:r.id})}"><div class="ib">${ic('p')}</div><div style="flex:1;min-width:0"><b>${esc(r.n)}</b><div class="cap mu">${[r.r,B[r.b]?B[r.b].n:'',r.f].filter(Boolean).map(esc).join(' · ')}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><span class="pill">${esc(r.c)}</span>${statusBadge(r)}</div></div>${ic('r')}</a>`}
 function emptyHTML(){return `<div class="empty card"><div class="ib">${ic('s')}</div><b>No classrooms found</b><p class="mu">Check the spelling, or try a facility such as “D5-0-10” or “Makmal iMac”.</p><button class="btn s" data-a="clear">Clear search and filters</button></div>`}
 
+/* FIK floor plan: two columns of rooms facing a central corridor. Long labels shrink to stay inside their box. */
 function mapSVG(sel,route){
-  let d=sel?door(sel):null,p=d?[[170,260],[170,125],[d.x,125],[d.x,d.y]]:null,pts=p?p.map(a=>a.join(',')).join(' '):'';
-  return `<svg class="map" viewBox="0 0 340 290" role="img" aria-label="Campus map${sel?' with route to '+esc(B[sel].n):''}"><rect x="0" y="118" width="340" height="14" fill="var(--bd)"/><rect x="163" y="118" width="14" height="172" fill="var(--bd)"/>`+
-  Object.entries(B).map(([k,b])=>`<g ${route?'':`data-a="bld" data-id="${k}" style="cursor:pointer" role="button" tabindex="0" aria-label="${esc(b.n)}"`}><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${k===sel?'var(--pr)':'var(--sf)'}" stroke="var(--in)"/><text x="${b.x+b.w/2}" y="${b.y+b.h/2+4}" text-anchor="middle" style="fill:${k===sel?'var(--onp)':'var(--tx)'}">${esc(b.short||b.n)}</text></g>`).join('')+
-  (p?`<polyline points="${pts}" fill="none" stroke="var(--sc)" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/>`:'')+
-  `<circle cx="170" cy="260" r="9" fill="var(--sc)" stroke="#fff" stroke-width="3"/><text x="170" y="282" text-anchor="middle">You are here</text>`+
-  (d?`<path transform="translate(${d.x-12} ${d.y-(d.top?0:24)})" d="M12 22s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z" fill="var(--er)"/>`:'')+`</svg>`
+  const gap=6,bh=20,top=48,left=35,right=175,bw=130,rows=Math.ceil(R.length/2)||1,bottom=top+rows*(bh+gap)+10,dotY=bottom+40;
+  const i=route?R.findIndex(x=>x.id===sel):-1,ry=top+(i>-1?Math.floor(i/2):0)*(bh+gap)+bh/2,side=i>-1&&i%2?1:0;
+  const p=i>-1?[[170,dotY],[170,bottom],[170,ry],[side?right:left+bw,ry]]:null;
+  return `<svg class="map" viewBox="0 0 340 ${dotY+30}" role="img" aria-label="${esc('FIK Building floor plan'+(i>-1?' with route to '+R[i].n:''))}"><text x="170" y="24" text-anchor="middle">FIK Building</text>`+
+  `<rect x="30" y="${top-10}" width="280" height="${bottom-top+10}" rx="10" fill="var(--sf)" stroke="var(--in)"/><rect x="165" y="${top-10}" width="10" height="${bottom-top+10}" fill="var(--bd)"/>`+
+  R.map((r,n)=>{const x=n%2?right:left,y=top+Math.floor(n/2)*(bh+gap),on=n===i;return `<g ${route?'':`data-a="room" data-id="${r.id}" style="cursor:pointer" role="button" tabindex="0"`} aria-label="${esc(r.n)}"><rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${on?'var(--pr)':'var(--sel)'}" stroke="var(--in)"/><text x="${x+bw/2}" y="${y+14}" text-anchor="middle" style="fill:${on?'var(--onp)':'var(--tx)'}${r.n.length>22?';font-size:9px':''}">${esc(r.n)}</text></g>`}).join('')+
+  (p?`<polyline points="${p.map(a=>a.join(',')).join(' ')}" fill="none" stroke="var(--sc)" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/>`:'')+
+  `<circle cx="170" cy="${dotY}" r="9" fill="var(--sc)" stroke="#fff" stroke-width="3"/><text x="170" y="${dotY+22}" text-anchor="middle">You are here</text></svg>`
 }
-function door(id){const b=B[id],top=b.y<120,x=b.x+b.w/2;return{x,y:top?b.y+b.h:b.y,top}}
-function steps(r){const b=B[r.b].n,f=r.f?` and go to ${r.f.toLowerCase()}`:'',code=r.r?` (${r.r})`:'';return['Head north along Main Walk',`Turn at the junction toward ${b}`,`Enter ${b}${f}`,`${r.n}${code} is on your right`]}
+function steps(r){const b=B[r.b]?(B[r.b].short||B[r.b].n):'the building',i=R.findIndex(x=>x.id===r.id),side=i>-1&&i%2?'right':'left',code=r.r?` (${r.r})`:'';return[`Head to ${b}`,'Enter through the main entrance','Follow the central corridor',`${r.n}${code} is on your ${side}`]}
 
 /* --- page initialisers --- */
 function initHome(){
@@ -279,14 +281,14 @@ function initDetails(){
  <div class="sec"><div class="row sp"><h2>Facilities</h2><a class="chip" href="${url('report',{room:r.id})}">${ic('n')}Report an issue</a></div><div style="display:flex;flex-wrap:wrap;gap:8px">${r.fac.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}</div></div>
  <div class="sec"><div class="row sp"><h2>Booking schedule</h2><label class="cap mu" for="detailDate">Date <input type="date" id="detailDate" class="inline-date" value="${todayStr()}"></label></div><p class="cap mu" style="margin:0 0 10px">Published slots: ${esc(slotsText(r))}</p><div id="detailTimeline"></div></div>
  <div class="sec"><h2>Booking information</h2><p class="cap mu" style="margin:0 0 10px">Approved reservations for the selected date</p><div id="detailBookingInfo"></div></div>
- <div class="sec"><h2>Direction preview</h2>${mapSVG(r.b,1)}<p class="cap mu">About ${r.m} min walk from your location</p></div>
+ <div class="sec"><h2>Direction preview</h2>${mapSVG(r.id,1)}<p class="cap mu">About ${r.m} min walk from your location</p></div>
  <div style="display:grid;gap:12px;margin-top:24px">${r.available&&r.slots.length?`<button class="btn p" data-a="book" data-id="${r.id}">${ic('k')}Book Classroom</button>`:`<button class="btn p" disabled style="opacity:.5">${ic('k')}Booking unavailable</button>`}<button class="btn s" data-a="dir">${ic('n')}Get Directions</button><button class="btn s" data-a="save">${ic('b')}<span id="saveLabel">${sv?'Saved – tap to remove':'Save room'}</span></button></div>`;
   renderDetailSchedule();
 }
 
 function renderNavigate(){
   const r=S.sel,st=steps(r),done=S.step>=st.length;
-  $('#navigate').innerHTML=`<h3>To ${esc(r.n)}</h3><p class="mu" style="margin:0 0 12px">From: Main Gate (your location) · <b>${r.m} min · ${r.m*70} m</b></p>${mapSVG(r.b,1)}
+  $('#navigate').innerHTML=`<h3>To ${esc(r.n)}</h3><p class="mu" style="margin:0 0 12px">From: Main Gate (your location) · <b>${r.m} min · ${r.m*70} m</b></p>${mapSVG(r.id,1)}
  <div class="sec" aria-live="polite">${done?`<div class="arr">You’ve arrived at ${esc(r.n)}</div>`:''}${st.map((s,i)=>`<div class="step ${i===S.step?'on':''} ${i<S.step?'done':''}"><span class="n">${i<S.step?'✓':i+1}</span>${esc(s)}</div>`).join('')}</div>
  <div style="display:grid;gap:12px;margin-top:16px">${done?'':`<button class="btn p" data-a="next">${S.step===st.length-1?'I’ve arrived':'Next step'}</button>`}<button class="btn s" data-a="end">${done?'Done':'End navigation'}</button></div>`;
 }
@@ -303,8 +305,8 @@ function renderMap(){
   $('#mapBtn').setAttribute('aria-pressed',String(!S.list));
   $('#listBtn').setAttribute('aria-pressed',String(!!S.list));
   $('#mapContent').innerHTML=S.list
-    ?Object.entries(B).map(([k,b])=>`<a class="card res" href="${url('results',{q:b.n})}"><div class="ib">${ic('p')}</div><b style="flex:1">${esc(b.n)}</b>${ic('r')}</a>`).join('')
-    :mapSVG(null,0)+'<p class="cap mu">Tap a building to see its rooms.</p>';
+    ?R.map(rcard).join('')
+    :mapSVG(null,0)+'<p class="cap mu">Tap a room to see its details.</p>';
 }
 function initMap(){renderMap()}
 
@@ -516,7 +518,7 @@ document.addEventListener('click',e=>{
   }
   if(a==='chip'){S.cat=d.c;save();if(page()==='search'){renderChips();renderSuggestions()}else if(page()==='results')renderResults();return}
   if(a==='sort'){S.sort=S.sort==='near'?'name':'near';save();if(page()==='results')renderResults();return}
-  if(a==='bld'){S.q=B[d.id].n;S.cat='All';save();nav('results');return}
+  if(a==='room'){nav('details',{id:d.id});return}
   if(a==='save'){
     const id=S.sel&&S.sel.id;if(!id)return;
     const i=S.saved.indexOf(id);if(i<0)S.saved.push(id);else S.saved.splice(i,1);save();
@@ -569,7 +571,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.target.id==='q'&&e.key==='Enter'){nav('results');return}
-  if(e.key==='Enter'&&e.target.matches&&e.target.matches('g[data-a="bld"]'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('g[data-a="room"]'))e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
 });
 
 /* --- boot; admin pages are initialised by admin.js --- */

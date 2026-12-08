@@ -23,7 +23,7 @@ function lsGet(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch
 function lsSet(k,v){try{localStorage.setItem(k,v);return}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k)}catch(e){}try{sessionStorage.removeItem(k)}catch(e){}}
 function clone(v){return JSON.parse(JSON.stringify(v))}
-const ROOMKEY='uniszafind-rooms',BKKEY='uniszafind-bookings',ADMINKEY='uniszafind-admin',REPORTKEY='uniszafind-reports';
+const ROOMKEY='uniszafind-rooms',BKKEY='uniszafind-bookings',ADMINKEY='uniszafind-admin',REPORTKEY='uniszafind-reports',THEMEKEY='uniszafind-theme';
 function dayOffset(n){const d=new Date();d.setDate(d.getDate()+n);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function seedBookings(){
   const raw=[
@@ -189,6 +189,13 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 let toastTimer;
 function toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2200)}
 function applyBig(){document.documentElement.classList.toggle('big',!!S.big)}
+function applyTheme(){
+  const t=lsGet(THEMEKEY);
+  const dark=t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  const b=$('.theme-toggle');
+  if(b){b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`)}
+}
 function nav(p,params={}){S.prevUrl=location.href;save();location.href=url(p,params)}
 function find(){const q=S.q.trim().toLowerCase();let r=R.filter(x=>(S.cat==='All'||x.c===S.cat)&&(!q||(x.n+' '+x.r+' '+B[x.b].n).toLowerCase().includes(q)));return S.sort==='name'?r.sort((a,b)=>a.n.localeCompare(b.n)):r.sort((a,b)=>a.m-b.m)}
 
@@ -544,6 +551,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(a==='big'){S.big=!S.big;save();applyBig();initProfile();return}
+  if(a==='theme'){lsSet(THEMEKEY,document.documentElement.dataset.theme==='dark'?'light':'dark');applyTheme();return}
 });
 document.addEventListener('submit',e=>{
   if(e.target.id!=='bookingForm')return;
@@ -575,6 +583,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* --- boot; admin pages are initialised by admin.js --- */
+applyTheme();
 applyBig();
 renderNav();
 if(page().indexOf('admin')!==0)({home:initHome,search:initSearch,results:initResults,details:initDetails,navigate:initNavigate,map:initMap,saved:initSaved,profile:initProfile,booking:initBooking,bookings:initBookings,report:initReport,'my-reports':initMyReports}[page()]||initHome)();

@@ -3,10 +3,10 @@
 'use strict';
 
 const EMAIL='admin@unifind.edu.my',PASSWORD='admin123';
-const TITLES={overview:'Overview',classrooms:'Classroom Management',bookings:'Booking Management',analytics:'Analytics'};
+const TITLES={overview:'Overview',classrooms:'Classroom Management',bookings:'Booking Management',reports:'Report Management',analytics:'Analytics'};
 const rf={q:'',b:'All',cap:'All',status:'All'};
 const bf={date:'',room:'All',status:'All',q:''};
-let editingRoomId=null,openBookingId=null,loginBusy=false;
+let editingRoomId=null,openBookingId=null,openReportId=null,loginBusy=false;
 
 function getAdmin(){try{const s=JSON.parse(lsGet(ADMINKEY));return s&&s.email?s:null}catch(e){return null}}
 function setAdmin(email){lsSet(ADMINKEY,JSON.stringify({email:email,at:new Date().toISOString()}))}
@@ -52,7 +52,7 @@ function initAdmin(){
   document.querySelectorAll('.admin-nav [data-view]').forEach(a=>{
     if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
-  ({overview:renderOverview,classrooms:renderClassrooms,bookings:renderBookings,analytics:renderAnalytics}[v]||renderOverview)();
+  ({overview:renderOverview,classrooms:renderClassrooms,bookings:renderBookings,reports:renderReports,analytics:renderAnalytics}[v]||renderOverview)();
 }
 
 /* --- overview --- */
@@ -75,6 +75,7 @@ function renderOverview(){
     ${statCard('Currently Booked Classrooms',busy,'Booked or partially occupied')}
     ${statCard('Total Bookings Today',approvedToday.length,esc(today))}
     ${statCard('Pending Booking Requests',pending.length,'Awaiting admin review')}
+    ${statCard('Open Facility Reports',loadReports().filter(r=>r.status!=='Resolved'&&r.status!=='Rejected').length,'Submitted or in progress')}
   </div>
   <div class="panel card" style="margin-top:20px"><div class="row sp"><div><h2>Today’s bookings</h2><p class="cap mu">Approved reservations for ${esc(today)}</p></div><a class="btn s admin-btn" href="${adminURL('bookings')}">Manage bookings</a></div>
     ${miniTable(approvedToday.slice(0,6).map(b=>`<tr><td><b>${esc(b.roomName||'Classroom')}</b><div class="cap mu">${esc(b.room||'')}</div></td><td>${esc(b.start)} – ${esc(b.end)}</td><td>${esc(b.purpose)}</td><td>${esc(b.bookedBy||'—')}</td><td>${statusPill(b.status)}</td></tr>`),['Room','Time','Purpose','Booked by','Status'])}
@@ -82,7 +83,7 @@ function renderOverview(){
   <div class="panel card" style="margin-top:20px"><div class="row sp"><div><h2>Pending requests</h2><p class="cap mu">Review these bookings</p></div><a class="btn s admin-btn" href="${adminURL('bookings')}">Review</a></div>
     ${miniTable(pending.slice(0,5).map(b=>`<tr><td><b>${esc(b.roomName||'Classroom')}</b></td><td>${esc(b.date)}</td><td>${esc(b.start)} – ${esc(b.end)}</td><td>${esc(b.purpose)}</td><td>${statusPill(b.status)}</td></tr>`),['Room','Date','Time','Purpose','Status'])}
   </div>
-  <div class="panel card" style="margin-top:20px"><h2>Quick actions</h2><div class="quick-row"><a class="btn s admin-btn" href="${adminURL('classrooms')}">Manage classrooms</a><a class="btn s admin-btn" href="${adminURL('analytics')}">View analytics</a><a class="btn s admin-btn" href="../index.html">Student view</a></div></div>`;
+  <div class="panel card" style="margin-top:20px"><h2>Quick actions</h2><div class="quick-row"><a class="btn s admin-btn" href="${adminURL('classrooms')}">Manage classrooms</a><a class="btn s admin-btn" href="${adminURL('reports')}">Manage facility reports</a><a class="btn s admin-btn" href="${adminURL('analytics')}">View analytics</a><a class="btn s admin-btn" href="../index.html">Student view</a></div></div>`;
 }
 
 /* --- classroom management --- */
@@ -244,6 +245,108 @@ function changeBookingStatus(id,status){
   toast('Booking '+(status==='approved'?'approved':status==='rejected'?'rejected':'cancelled'));
 }
 
+/* --- report management --- */
+const rp={q:'',building:'All',category:'All',severity:'All',status:'All',sort:'new'};
+function rpPill(s){
+  const m={'Submitted':'status-submitted','Under Review':'status-review','In Progress':'status-progress','Resolved':'status-resolved','Rejected':'status-rejected'};
+  return `<span class="pill ${m[s]||'status-submitted'}">${esc(s||'Submitted')}</span>`;
+}
+function rpSev(s){
+  const k=s==='Critical'?'status-rejected sev-crit':s==='High'?'status-review':s==='Medium'?'status-progress':'status-resolved';
+  return `<span class="pill ${k}">${esc(s||'-')}</span>`;
+}
+function reportRows(){
+  const q=rp.q.trim().toLowerCase();
+  let list=loadReports().map(normReport).filter(r=>{
+    if(rp.building!=='All'&&r.building!==rp.building)return false;
+    if(rp.category!=='All'&&r.category!==rp.category)return false;
+    if(rp.severity!=='All'&&r.severity!==rp.severity)return false;
+    if(rp.status!=='All'&&r.status!==rp.status)return false;
+    if(q&&!((r.id||'')+' '+(r.title||'')+' '+(r.category||'')+' '+(r.reportedBy||'')+' '+((r.reporter&&r.reporter.name)||'')).toLowerCase().includes(q))return false;
+    return true;
+  });
+  list.sort((a,b)=>{const da=a.createdAt||'',db=b.createdAt||'';return rp.sort==='old'?da.localeCompare(db):db.localeCompare(da)});
+  return list;
+}
+function renderReports(){
+  const qEl=$('#rpq'),hadFocus=qEl===document.activeElement,qPos=qEl?qEl.selectionStart:0;
+  const all=loadReports().map(normReport);
+  const total=all.length,pending=all.filter(r=>r.status==='Submitted'||r.status==='Under Review').length;
+  const progress=all.filter(r=>r.status==='In Progress').length,resolved=all.filter(r=>r.status==='Resolved').length;
+  const critical=all.filter(r=>r.severity==='Critical'&&r.status!=='Resolved'&&r.status!=='Rejected').length;
+  const cats=['All'].concat(REPORT_CATS),sevs=['All'].concat(SEVERITIES),statuses=['All'].concat(REPORT_STATUS);
+  const list=reportRows();
+  const rows=list.map(r=>{
+    const open=openReportId===r.id; const who=r.reporter||{name:r.reportedBy||'Student',studentId:''};
+    const detail=open?`<tr class="detail-row"><td colspan="10"><div class="detail-grid">
+      <div><span class="mu cap">Report ID</span><b>${esc(r.id)}</b></div>
+      <div><span class="mu cap">Category</span><b>${esc(r.category)}</b></div>
+      <div><span class="mu cap">Building</span><b>${esc(r.buildingName||r.building||'-')}</b></div>
+      <div><span class="mu cap">Room</span><b>${esc(r.roomName||'-')} ${r.room?`(${esc(r.room)})`:''}</b></div>
+      <div><span class="mu cap">Specific location</span><b>${esc(r.specificLocation||'-')}</b></div>
+      <div><span class="mu cap">Reporter</span><b>${esc(who.name||'Student')}${who.studentId?` (${esc(who.studentId)})`:''}</b></div>
+      <div><span class="mu cap">Submitted</span><b>${esc(fmtDateTime(r.createdAt))}</b></div>
+      <div><span class="mu cap">Last updated</span><b>${esc(fmtDateTime(r.updatedAt))}</b></div>
+      <div style="grid-column:1/-1"><span class="mu cap">Title</span><b>${esc(r.title)}</b></div>
+      <div style="grid-column:1/-1"><span class="mu cap">Description</span><div style="margin-top:4px;white-space:pre-wrap">${esc(r.description)}</div></div>
+      ${r.image?`<div style="grid-column:1/-1"><span class="mu cap">Photo</span><img class="rp-thumb" src="${esc(r.image)}" alt="Photo for ${esc(r.id)}" style="margin-top:8px"></div>`:''}
+    </div>
+    <div class="sec" style="margin-top:16px"><h3 style="margin:0 0 8px;font-size:1rem">Status timeline</h3>${reportTimelineHTML(r)}</div>
+    <div class="form-grid" style="margin-top:16px">
+      <div class="field"><label for="rpStatus-${esc(r.id)}">Update status</label><select id="rpStatus-${esc(r.id)}" class="field-input">${opts(REPORT_STATUS,r.status)}</select></div>
+      <div class="field"><label for="rpNotes-${esc(r.id)}">Resolution notes (optional)</label><input id="rpNotes-${esc(r.id)}" class="field-input" value="${esc(r.resolutionNotes||'')}" maxlength="200" placeholder="Visible to student when resolved"></div>
+      <div class="field" style="grid-column:1/-1"><label for="rpRemark-${esc(r.id)}">Admin remark / update for student</label><textarea id="rpRemark-${esc(r.id)}" class="field-input" rows="2" maxlength="300" placeholder="e.g. Technician assigned, parts ordered...">${esc(r.adminRemarks||'')}</textarea></div>
+    </div>
+    <div class="quick-row"><button class="btn p admin-btn" data-a="adm-rp-save" data-id="${esc(r.id)}">Save update</button><button class="btn s admin-btn" data-a="adm-rp-resolve" data-id="${esc(r.id)}">Mark resolved</button><button class="btn s admin-btn" data-a="adm-rp-reject" data-id="${esc(r.id)}" style="color:var(--er)">Reject</button></div>
+    </td></tr>`:'';
+    return `<tr><td><b>${esc(r.id)}</b></td><td><b>${esc(r.title)}</b></td><td>${esc(r.category)}</td><td>${esc(r.buildingName||r.building||'-')}</td><td>${esc(r.room||'-')}</td><td>${esc((who.name||'Student').split(' ')[0])}</td><td>${rpSev(r.severity)}</td><td>${esc(fmtDate(r.createdAt))}</td><td>${rpPill(r.status)}</td><td><button class="mini" data-a="adm-rp-detail" data-id="${esc(r.id)}">${open?'Hide':'View'}</button></td></tr>${detail}`;
+  }).join('');
+  $('#adminContent').innerHTML=`<div class="stat-grid">
+    ${statCard('Total Reports',total,'All facility reports')}
+    ${statCard('Pending Reports',pending,'Submitted or under review')}
+    ${statCard('In Progress',progress,'Being worked on')}
+    ${statCard('Resolved Reports',resolved,'Closed by facilities')}
+    ${statCard('Critical Open',critical,'Critical, not closed')}
+  </div>
+  <div class="panel card" style="margin-top:20px">
+    <div class="row sp wrap"><div><h2>Report management</h2><p class="cap mu">Review facility issues reported by students and update their status.</p></div></div>
+    <div class="filters">
+      <input id="rpq" class="field-input" type="search" placeholder="Search by ID or title..." value="${esc(rp.q)}" aria-label="Search reports">
+      <select id="rpb" class="field-input" aria-label="Filter by building"><option value="All">All buildings</option>${opts(Object.keys(B),rp.building,Object.fromEntries(Object.entries(B).map(([k,v])=>[k,v.n])))}</select>
+      <select id="rpc" class="field-input" aria-label="Filter by category">${opts(cats,rp.category)}</select>
+      <select id="rpsev" class="field-input" aria-label="Filter by severity">${opts(sevs,rp.severity,{All:'Any severity'})}</select>
+      <select id="rpst" class="field-input" aria-label="Filter by status">${opts(statuses,rp.status,{All:'Any status'})}</select>
+      <select id="rpsort" class="field-input" aria-label="Sort by date">${opts(['new','old'],rp.sort,{new:'Newest first',old:'Oldest first'})}</select>
+    </div>
+    ${list.length?`<div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Building</th><th>Room</th><th>Reporter</th><th>Severity</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div><p class="cap mu" style="margin-top:10px">Showing ${list.length} of ${total} report${total===1?'':'s'}.</p>`:`<div class="empty card" style="margin-top:12px"><div class="ib">${ic('n')}</div><b>No reports found</b><p class="mu">Try clearing filters, or wait for students to submit facility reports.</p></div>`}
+  </div>`;
+  if(hadFocus){const el=$('#rpq');if(el){el.focus();el.setSelectionRange(qPos,qPos)}}
+}
+function saveReportUpdate(id,forceStatus){
+  const statusEl=$('#rpStatus-'+id),remarkEl=$('#rpRemark-'+id),notesEl=$('#rpNotes-'+id);
+  if(!statusEl && !forceStatus)return;
+  const list=loadReports().map(normReport);
+  const r=list.find(x=>x.id===id); if(!r)return;
+  const nextStatus=forceStatus||statusEl.value;
+  const remark=remarkEl?remarkEl.value.trim():(r.adminRemarks||'');
+  const notes=notesEl?notesEl.value.trim():(r.resolutionNotes||'');
+  if(nextStatus==='Rejected' && !remark){window.alert('Please add a remark explaining why this report is being rejected.'); return;}
+  if(forceStatus==='Resolved' && !window.confirm('Mark report '+id+' as Resolved? The student will see this status.')) return;
+  if(nextStatus==='Rejected' && (forceStatus==='Rejected' || nextStatus!==r.status) && !window.confirm('Reject report '+id+'? The student will see your reason.')) return;
+  if(nextStatus==='Resolved' && nextStatus!==r.status && !forceStatus && !window.confirm('Mark report '+id+' as Resolved?')) return;
+  const statusChanged=nextStatus!==r.status;
+  const changed=statusChanged || remark!==(r.adminRemarks||'') || notes!==(r.resolutionNotes||'');
+  r.status=nextStatus; r.adminRemarks=remark; r.resolutionNotes=notes; r.updatedAt=new Date().toISOString();
+  if(changed){
+    const note = statusChanged ? (remark||('Status changed to '+nextStatus+'.')) : (remark||'Admin updated the report.');
+    r.timeline.push(reportStamp(nextStatus, note + (notes?(' Resolution: '+notes):''), 'Facilities Admin'));
+  }
+  if(!saveReports(list)){toast('Could not save (storage full)');return;}
+  openReportId=id; // keep detail open to show result
+  renderReports();
+  toast('Report '+id+' updated');
+}
+
 /* --- analytics --- */
 function barRow(label,value,count,cls){
   return `<div class="bar-row"><span>${esc(label)}</span><div class="bar"><i class="${cls||''}" style="width:${Math.max(0,Math.min(100,value))}%"></i></div><b class="cap">${count}</b></div>`;
@@ -291,10 +394,15 @@ document.addEventListener('click',e=>{
   if(a==='adm-bk-approve'){changeBookingStatus(id,'approved');return}
   if(a==='adm-bk-reject'){changeBookingStatus(id,'rejected');return}
   if(a==='adm-bk-cancel'){changeBookingStatus(id,'cancelled');return}
+  if(a==='adm-rp-detail'){openReportId=openReportId===id?null:id;renderReports();return}
+  if(a==='adm-rp-save'){saveReportUpdate(id);return}
+  if(a==='adm-rp-resolve'){saveReportUpdate(id,'Resolved');return}
+  if(a==='adm-rp-reject'){saveReportUpdate(id,'Rejected');return}
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='rfq'){rf.q=e.target.value;renderRoomTable()}
   if(e.target.id==='bfq'){bf.q=e.target.value;renderBookingTable()}
+  if(e.target.id==='rpq'){rp.q=e.target.value;renderReports()}
 });
 document.addEventListener('change',e=>{
   if(e.target.id==='rfb'){rf.b=e.target.value;renderRoomTable()}
@@ -303,6 +411,11 @@ document.addEventListener('change',e=>{
   if(e.target.id==='bfdate'){bf.date=e.target.value;renderBookingTable()}
   if(e.target.id==='bfroom'){bf.room=e.target.value;renderBookingTable()}
   if(e.target.id==='bfstatus'){bf.status=e.target.value;renderBookingTable()}
+  if(e.target.id==='rpb'){rp.building=e.target.value;renderReports()}
+  if(e.target.id==='rpc'){rp.category=e.target.value;renderReports()}
+  if(e.target.id==='rpsev'){rp.severity=e.target.value;renderReports()}
+  if(e.target.id==='rpst'){rp.status=e.target.value;renderReports()}
+  if(e.target.id==='rpsort'){rp.sort=e.target.value;renderReports()}
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='admRoomForm'){e.preventDefault();saveRoomFromForm()}

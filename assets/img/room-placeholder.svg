@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="room photo placeholder">
+<rect width="640" height="360" fill="#E8EEF6"/>
+<rect x="0" y="0" width="640" height="72" fill="#173B67"/>
+<text x="28" y="46" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700" fill="#fff">ROOM PHOTO</text>
+<rect x="60" y="112" width="520" height="180" rx="12" fill="#fff" stroke="#C9D6E5" stroke-width="3"/>
+<circle cx="150" cy="172" r="22" fill="#173B67" opacity=".4"/>
+<path d="M84 272l120-96 92 74 70-56 122 98z" fill="#173B67" opacity=".18"/>
+<circle cx="320" cy="300" r="10" fill="#173B67" opacity=".5"/>
+<text x="344" y="306" font-family="Inter,system-ui,sans-serif" font-size="16" fill="#64748B">Photo coming soon</text>
+</svg>

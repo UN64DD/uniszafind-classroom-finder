@@ -124,6 +124,7 @@ const url=(name,params={})=>{
   return file+(q?'?'+q:'');
 };
 const asset=p=>(atRoot()?'':'../')+'assets/'+p;
+const shot=r=>`<img class="room-shot" src="${asset('img/'+(r.img||'room-placeholder.svg'))}" alt="${esc(r.n)}" onerror="this.onerror=null;this.src='${asset('img/room-placeholder.svg')}'">`;
 
 /* --- bookings and live availability --- */
 function loadBookings(){try{const a=JSON.parse(lsGet(BKKEY));if(Array.isArray(a))return a}catch(e){}return[]}
@@ -279,7 +280,7 @@ function initDetails(){
   S.sel=r;S.recent=[r.n,...S.recent.filter(x=>x!==r.n)].slice(0,3);save();
   const sv=S.saved.includes(r.id),st=roomStatus(r);
   $('[data-back]').setAttribute('href',url('results'));
-  $('#details').innerHTML=`<img class="room-shot" src="${asset(r.img)}" alt="${esc(r.n)}">
+  $('#details').innerHTML=`${shot(r)}
  <span class="pill" style="margin-top:16px">${esc(r.c)}</span> <span class="pill status-${st.key}" id="detailStatus">${st.label}</span>
  <h1 style="margin-top:8px">${esc(r.n)}</h1><p class="mu" style="margin:0 0 16px">${[r.r,B[r.b]?B[r.b].n:''].filter(Boolean).map(esc).join(' · ')}</p>
  <p class="mu" style="margin:0 0 16px">${esc(r.desc)}</p>
@@ -361,7 +362,7 @@ function initBooking(){
   S.sel=r;save();
   $('[data-back]').setAttribute('href',url('details',{id:r.id}));
   const st=roomStatus(r);
-  $('#bookingRoom').innerHTML=`<img class="room-shot" src="${asset(r.img)}" alt="${esc(r.n)}"><h3 style="margin-top:12px">${esc(r.n)}</h3><p class="cap mu" style="margin:4px 0 12px">${[r.r,B[r.b]?B[r.b].n:'',r.f].filter(Boolean).map(esc).join(' · ')}</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">Capacity ${r.cap}</span><span class="pill">${esc(r.c)}</span><span class="pill status-${st.key}">${st.label}</span></div><p class="cap mu" style="margin:12px 0 0">${esc(r.desc)}</p>`;
+  $('#bookingRoom').innerHTML=`${shot(r)}<h3 style="margin-top:12px">${esc(r.n)}</h3><p class="cap mu" style="margin:4px 0 12px">${[r.r,B[r.b]?B[r.b].n:'',r.f].filter(Boolean).map(esc).join(' · ')}</p><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill">Capacity ${r.cap}</span><span class="pill">${esc(r.c)}</span><span class="pill status-${st.key}">${st.label}</span></div><p class="cap mu" style="margin:12px 0 0">${esc(r.desc)}</p>`;
   $('#bkDate').min=todayStr();$('#bkDate').value=todayStr();
   $('#bkParticipants').max=r.cap;$('#bkParticipants').value=1;
   $('#bkRoom').value=r.id;

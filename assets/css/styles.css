@@ -17,6 +17,7 @@ h3{font:600 1.375rem/1.75rem Inter;margin:0}
 .cap{font-size:.8125rem;line-height:1.125rem}
 .row{display:flex;align-items:center;gap:12px}
 .sp{justify-content:space-between}
+.app-head{flex-wrap:wrap;row-gap:8px}
 .sec{margin-top:24px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--pr);color:var(--onp);display:grid;place-items:center}
 .avatar{width:56px;height:56px;border-radius:99px;background:var(--pr);color:var(--onp);display:grid;place-items:center;font-weight:700;flex:none}

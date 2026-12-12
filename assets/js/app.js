@@ -1,4 +1,4 @@
-/* UniszaFind – shared data, state and behaviour for all pages */
+/* Unisza Classroom Finder – shared data, state and behaviour for all pages */
 const B={F:{n:'FIK Building, UniSZA Besut Campus',short:'FIK Building',x:110,y:30,w:120,h:80}};
 const T={am:[{s:'08:00',e:'10:00'},{s:'10:00',e:'12:00'}],pm:[{s:'14:00',e:'16:00'},{s:'16:00',e:'18:00'}],eve:[{s:'18:00',e:'20:00'},{s:'20:00',e:'22:00'}]};
 const DAY=[...T.am,...T.pm],ALL=[...DAY,...T.eve];

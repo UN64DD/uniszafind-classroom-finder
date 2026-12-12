@@ -1,4 +1,4 @@
-# UniszaFind – Classroom Finder
+# Unisza Classroom Finder
 
 A lightweight, mobile-first prototype for finding classrooms and buildings on campus, browsing room facilities, saving rooms, following step-by-step directions, and reserving classrooms through a fully local booking workflow. It is built with plain HTML, CSS and JavaScript — no build step or dependencies.
 
@@ -108,7 +108,7 @@ The `.nojekyll` file is included so GitHub Pages serves the static files as-is.
 
 ## 🎨 HMI & Interaction Design Principles
 
-UniszaFind is designed as a low-friction wayfinding tool for students who are often moving between classes. The interface reduces cognitive load by keeping the next action obvious, prevents navigation errors through constrained choices and clear feedback, and supports intuitive campus wayfinding with familiar search, map and turn-by-turn patterns.
+Unisza Classroom Finder is designed as a low-friction wayfinding tool for students who are often moving between classes. The interface reduces cognitive load by keeping the next action obvious, prevents navigation errors through constrained choices and clear feedback, and supports intuitive campus wayfinding with familiar search, map and turn-by-turn patterns.
 
 ### 1. The 5 Core Principles of Interaction Design
 
